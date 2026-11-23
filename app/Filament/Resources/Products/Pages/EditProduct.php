@@ -2,12 +2,12 @@
 
 namespace App\Filament\Resources\Products\Pages;
 
+use App\Actions\Products\UpdateProduct;
 use App\Filament\Resources\Products\ProductResource;
+use App\Models\Product;
+use App\Support\ProductFormData;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
-use App\Actions\Products\UpdateProduct;
-use App\Support\ProductFormData;
-use App\Models\Product;
 use Illuminate\Database\Eloquent\Model;
 
 class EditProduct extends EditRecord
