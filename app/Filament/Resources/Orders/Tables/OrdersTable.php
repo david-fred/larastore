@@ -22,8 +22,9 @@ class OrdersTable
                     ->searchable()
                     ->sortable(),
 
-                TextColumn::make('total')
-                    ->money('USD')
+                TextColumn::make('total_cents')
+                    ->label('Total')
+                    ->money('USD', divideBy: 100)
                     ->sortable(),
 
                 TextColumn::make('status')

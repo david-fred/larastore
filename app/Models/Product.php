@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Support\Money;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -15,6 +17,7 @@ class Product extends Model
         'slug',
         'description',
         'price',
+        'price_cents',
         'quantity',
         'active',
         'vendor_id',
@@ -23,9 +26,19 @@ class Product extends Model
     protected function casts(): array
     {
         return [
-            'price' => 'decimal:2',
             'active' => 'boolean',
         ];
+    }
+
+    // Forms and Filament read dollars. price_cents is what the app stores and calculates with.
+    protected $appends = ['price'];
+
+    protected function price(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::toDecimal($this->price_cents),
+            set: fn ($value) => ['price_cents' => Money::toCents($value)],
+        );
     }
 
     public function getTotalStockAttribute(): int

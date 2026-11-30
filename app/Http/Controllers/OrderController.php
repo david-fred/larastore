@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Actions\Orders\FindCustomerOrder;
 use App\Actions\Orders\ListCustomerOrders;
 use App\Models\Order;
+use App\Support\Money;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -43,9 +44,9 @@ class OrderController extends Controller
                     'label' => $item->variant_label,
                     'price' => $item->price,
                     'quantity' => $item->quantity,
-                    'line_total' => round((float) $item->price * $item->quantity, 2),
+                    'line_total' => Money::toDecimal($item->price_cents * $item->quantity),
                 ])->values(),
-                'refunded' => $order->refundedTotal(),
+                'refunded' => $order->refunded_amount,
             ],
         ]);
     }

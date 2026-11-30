@@ -25,7 +25,7 @@ class CreateStripeCheckout
                     'quantity' => $item->quantity,
                     'price_data' => [
                         'currency' => 'usd',
-                        'unit_amount' => (int) round((float) $item->price * 100),
+                        'unit_amount' => $item->price_cents,
                         'product_data' => [
                             'name' => $name,
                         ],

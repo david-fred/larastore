@@ -2,24 +2,39 @@
 
 namespace App\Models;
 
+use App\Support\Money;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class OrderItem extends Model
 {
-    protected $fillable = [  'order_id',
+    protected $fillable = [
+        'order_id',
         'product_id',
         'product_variant_id',
         'title',
         'variant_label',
-        'price',
-        'quantity',];
+        'price_cents',
+        'quantity',
+    ];
+
+    protected $appends = ['price'];
 
     protected function casts(): array
     {
         return [
-            'price' => 'decimal:2',
+            'price_cents' => 'integer',
+            'quantity' => 'integer',
         ];
+    }
+
+    protected function price(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::toDecimal($this->price_cents),
+            set: fn ($value) => ['price_cents' => Money::toCents($value)],
+        );
     }
 
     public function order(): BelongsTo

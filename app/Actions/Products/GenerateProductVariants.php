@@ -44,7 +44,7 @@ class GenerateProductVariants
             }
 
             $variant = $product->variants()->create([
-                'price' => $product->price,
+                'price_cents' => $product->price_cents,
                 // A product with no variation types gets one default variant that uses its stock
                 'quantity' => $optionIds === [] ? $product->quantity : 0,
             ]);

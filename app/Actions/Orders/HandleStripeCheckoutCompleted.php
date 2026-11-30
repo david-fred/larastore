@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\ProductVariant;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Log;
 
 class HandleStripeCheckoutCompleted
 {
@@ -24,6 +25,17 @@ class HandleStripeCheckoutCompleted
             $order = Order::whereKey($order->id)->lockForUpdate()->first();
 
             if ($order->status === 'paid') {
+                return null;
+            }
+
+            // Stripe must have collected exactly what we totalled, to the cent
+            if (($session['amount_total'] ?? null) !== $order->total_cents) {
+                Log::critical('Stripe amount mismatch', [
+                    'order' => $order->reference,
+                    'expected_cents' => $order->total_cents,
+                    'stripe_cents' => $session['amount_total'] ?? null,
+                ]);
+
                 return null;
             }
 

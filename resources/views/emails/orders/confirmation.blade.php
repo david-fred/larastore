@@ -7,11 +7,11 @@
         | Item | Qty | Amount |
         |:--|:--:|--:|
         @foreach ($order->items as $item)
-            | {{ $item->title }}@if ($item->variant_label && $item->variant_label !== 'Default') ({{ $item->variant_label }})@endif | {{ $item->quantity }} | ${{ number_format($item->price * $item->quantity, 2) }} |
+            | {{ $item->title }}@if ($item->variant_label && $item->variant_label !== 'Default') ({{ $item->variant_label }})@endif | {{ $item->quantity }} | ${{  \App\Support\Money::format($item->price_cents * $item->quantity)}} |
         @endforeach
     </x-mail::table>
 
-    **Total: ${{ number_format($order->total, 2) }}**
+    **Total: ${{ \App\Support\Money::format($order->total_cents) }}**
 
     Thanks,<br>
     {{ config('app.name') }}

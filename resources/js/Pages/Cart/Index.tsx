@@ -7,14 +7,14 @@ type CartItem = {
     product_slug: string;
     title: string;
     label: string;
-    price: number;
+    price: string;
     quantity: number;
     stock: number;
     image: string | null;
-    line_total: number;
+    line_total: string;
 };
 
-export default function Index({ items, subtotal }: { items: CartItem[]; subtotal: number }) {
+export default function Index({ items, subtotal }: { items: CartItem[]; subtotal: string }) {
     const { errors } = usePage<PageProps & { errors: Record<string, string> }>().props;
 
     const changeQuantity = (item: CartItem, quantity: number) => {
@@ -63,7 +63,7 @@ export default function Index({ items, subtotal }: { items: CartItem[]; subtotal
                                             <p className="text-sm text-base-content/70">{item.label}</p>
                                         )}
                                         <p className="text-sm text-base-content/70">
-                                            ${item.price.toFixed(2)} each
+                                            ${item.price} each
                                         </p>
                                     </div>
 
@@ -90,7 +90,7 @@ export default function Index({ items, subtotal }: { items: CartItem[]; subtotal
                                         </div>
 
                                         <p className="w-24 text-right font-semibold">
-                                            ${item.line_total.toFixed(2)}
+                                            ${item.line_total}
                                         </p>
 
                                         <button
@@ -111,7 +111,7 @@ export default function Index({ items, subtotal }: { items: CartItem[]; subtotal
                             <h2 className="card-title">Summary</h2>
                             <div className="flex justify-between">
                                 <span>Subtotal</span>
-                                <span className="font-semibold">${subtotal.toFixed(2)}</span>
+                                <span className="font-semibold">${subtotal}</span>
                             </div>
 
                             {errors.quantity && <p className="text-sm text-error">{errors.quantity}</p>}

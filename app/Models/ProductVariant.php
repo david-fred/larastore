@@ -2,19 +2,34 @@
 
 namespace App\Models;
 
+use App\Support\Money;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class ProductVariant extends Model
 {
-    protected $fillable = ['product_id', 'price', 'quantity', 'sku'];
+    // 'price' is not fillable. Writes go through price_cents, or through the price accessor below.
+    protected $fillable = ['product_id', 'price_cents', 'quantity', 'sku'];
+
+    // Forms and Filament read dollars. price_cents is what the app stores and calculates with.
+    protected $appends = ['price'];
 
     protected function casts(): array
     {
         return [
-            'price' => 'decimal:2',
+            'price_cents' => 'integer',
+            'quantity' => 'integer',
         ];
+    }
+
+    protected function price(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => Money::toDecimal($this->price_cents),
+            set: fn ($value) => ['price_cents' => Money::toCents($value)],
+        );
     }
 
     public function product(): BelongsTo

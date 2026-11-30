@@ -3,6 +3,7 @@
 namespace App\Actions\Cart;
 
 use App\Models\ProductVariant;
+use App\Support\Money;
 
 class GetCartItems
 {
@@ -11,7 +12,7 @@ class GetCartItems
         $cart = session('cart', []);
 
         if (empty($cart)) {
-            return ['items' => [], 'subtotal' => 0];
+            return ['items' => [], 'subtotal' => Money::toDecimal(0)];
         }
 
         $variants = ProductVariant::whereIn('id', array_keys($cart))
@@ -22,26 +23,35 @@ class GetCartItems
         // Drop entries for variants that were deleted or whose product is inactive
         session(['cart' => array_intersect_key($cart, $variants->pluck('id')->flip()->all())]);
 
-        $items = $variants->map(function (ProductVariant $variant) use ($cart) {
-            $quantity = $cart[$variant->id];
-            $price = (float) $variant->price;
+        $lines = $variants->map(fn (ProductVariant $variant) => [
+            'variant' => $variant,
+            'quantity' => $cart[$variant->id],
+        ]);
+
+        $items = $lines->map(function (array $line) {
+            /** @var ProductVariant $variant */
+            $variant = $line['variant'];
+            $quantity = $line['quantity'];
 
             return [
                 'variant_id' => $variant->id,
                 'product_slug' => $variant->product->slug,
                 'title' => $variant->product->title,
                 'label' => $variant->label,
-                'price' => $price,
+                'price' => Money::toDecimal($variant->price_cents),
                 'quantity' => $quantity,
                 'stock' => $variant->quantity,
                 'image' => $variant->image_url,
-                'line_total' => round($price * $quantity, 2),
+                'line_total' => Money::toDecimal($variant->price_cents * $quantity),
             ];
         })->values();
 
+        // Summed in cents, converted to a dollar string once, for display only
+        $subtotalCents = $lines->sum(fn (array $line) => $line['variant']->price_cents * $line['quantity']);
+
         return [
             'items' => $items,
-            'subtotal' => round($items->sum('line_total'), 2),
+            'subtotal' => Money::toDecimal($subtotalCents),
         ];
     }
 }

@@ -36,8 +36,9 @@ class ProductsTable
                 ->sortable(),
                 TextColumn::make('slug')
                     ->searchable(),
-                TextColumn::make('price')
-                    ->money('USD')
+                TextColumn::make('price_cents')
+                    ->label('Price')
+                    ->money('USD', divideBy: 100)
                     ->sortable(),
                 TextColumn::make('total_stock')
                     ->label('Stock'),

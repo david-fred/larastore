@@ -7,11 +7,16 @@ type VendorStatus = {
     status: string;
 };
 
+// Includes "vendor", the duplicate-application message the server can send that isn't a form field
+type ApplyErrors = Partial<Record<"store_name" | "description" | "vendor", string>>;
+
 export default function Apply({ vendor }: { vendor: VendorStatus | null }) {
     const form = useForm({
         store_name: "",
         description: "",
     });
+
+    const errors = form.errors as ApplyErrors;
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
@@ -62,9 +67,7 @@ export default function Apply({ vendor }: { vendor: VendorStatus | null }) {
                                     onChange={(e) => form.setData("store_name", e.target.value)}
                                     required
                                 />
-                                {form.errors.store_name && (
-                                    <p className="text-sm text-error">{form.errors.store_name}</p>
-                                )}
+                                {errors.store_name && <p className="text-sm text-error">{errors.store_name}</p>}
                             </div>
 
                             <div className="space-y-2">
@@ -78,14 +81,10 @@ export default function Apply({ vendor }: { vendor: VendorStatus | null }) {
                                     value={form.data.description}
                                     onChange={(e) => form.setData("description", e.target.value)}
                                 />
-                                {form.errors.description && (
-                                    <p className="text-sm text-error">{form.errors.description}</p>
-                                )}
+                                {errors.description && <p className="text-sm text-error">{errors.description}</p>}
                             </div>
 
-                            {form.errors.vendor && (
-                                <p className="text-sm text-error">{form.errors.vendor}</p>
-                            )}
+                            {errors.vendor && <p className="text-sm text-error">{errors.vendor}</p>}
 
                             <button type="submit" className="btn btn-primary" disabled={form.processing}>
                                 Submit application

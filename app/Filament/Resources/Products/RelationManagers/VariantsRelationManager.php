@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Products\RelationManagers;
 
+use App\Support\Money;
 use App\Actions\Products\BulkUpdateVariants;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
@@ -24,11 +25,10 @@ class VariantsRelationManager extends RelationManager
     public function form(Schema $schema): Schema
     {
         return $schema->components([
-            TextInput::make('price')
-                ->required()
-                ->numeric()
-                ->minValue(0)
-                ->prefix('$'),
+            TextColumn::make('price_cents')
+                ->label('Price')
+                ->money('USD', divideBy: 100)
+                ->sortable(),
 
             TextInput::make('quantity')
                 ->label('Stock')
@@ -90,12 +90,12 @@ class VariantsRelationManager extends RelationManager
                                 ->helperText('Leave blank to keep each variant\'s stock.'),
                         ])
                         ->action(function (Collection $records, array $data) {
-                            $price = filled($data['price'] ?? null) ? (float) $data['price'] : null;
+                            $priceCents = filled($data['price'] ?? null) ? Money::toCents($data['price']) : null;
                             $stock = filled($data['stock'] ?? null) ? (int) $data['stock'] : null;
 
                             $updated = app(BulkUpdateVariants::class)->handle(
                                 $records,
-                                $price,
+                                $priceCents,
                                 $data['stock_mode'] ?? 'set',
                                 $stock,
                             );

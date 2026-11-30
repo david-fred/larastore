@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Orders\Pages;
 
+use App\Support\Money;
 use App\Actions\Orders\MarkOrderShipped;
 use App\Actions\Orders\RefundOrder;
 use App\Filament\Resources\Orders\OrderResource;
@@ -52,9 +53,10 @@ class ViewOrder extends ViewRecord
                     TextInput::make('amount')
                         ->label('Amount')
                         ->numeric()
+                        ->step(0.01)
                         ->prefix('$')
                         ->required()
-                        ->default(fn (Order $record) => $record->refundableAmount()),
+                        ->default(fn (Order $record) => Money::toDecimal($record->refundableCents())),
 
                     Textarea::make('reason')
                         ->label('Reason (internal)')
@@ -66,7 +68,7 @@ class ViewOrder extends ViewRecord
                     try {
                         app(RefundOrder::class)->handle(
                             $record,
-                            (float) $data['amount'],
+                            Money::toCents($data['amount']),
                             $data['reason'],
                             auth()->user(),
                         );

@@ -6,7 +6,7 @@ type OrderItem = {
     label: string;
     price: string;
     quantity: number;
-    line_total: number;
+    line_total: string;
 };
 
 type OrderDetail = {
@@ -16,7 +16,7 @@ type OrderDetail = {
     placed_at: string;
     paid_at: string | null;
     items: OrderItem[];
-    refunded: number;
+    refunded: string;
 };
 
 export default function Show({ order }: { order: OrderDetail }) {
@@ -71,7 +71,7 @@ export default function Show({ order }: { order: OrderDetail }) {
                                             {item.quantity} × ${Number(item.price).toFixed(2)}
                                         </p>
                                     </div>
-                                    <p className="font-semibold">${item.line_total.toFixed(2)}</p>
+                                    <p className="font-semibold">${item.line_total}</p>
                                 </div>
                             ))}
                         </div>
@@ -85,10 +85,10 @@ export default function Show({ order }: { order: OrderDetail }) {
                             <span>Total paid</span>
                             <span className="font-semibold">${order.total}</span>
                         </div>
-                        {order.refunded > 0 && (
+                        {Number(order.refunded) > 0 && (
                             <div className="flex justify-between text-error">
                                 <span>Refunded</span>
-                                <span className="font-semibold">-${order.refunded.toFixed(2)}</span>
+                                <span className="font-semibold">-${order.refunded}</span>
                             </div>
                         )}
                         <Link href={route("orders.index")} className="btn btn-outline btn-sm mt-4">

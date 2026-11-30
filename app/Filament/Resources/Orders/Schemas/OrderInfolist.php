@@ -20,8 +20,7 @@ class OrderInfolist
                     TextEntry::make('status')
                         ->badge(),
 
-                    TextEntry::make('total')
-                        ->money('USD'),
+                    TextEntry::make('total_cents')->label('Total')->money('USD', divideBy: 100),
 
                     TextEntry::make('user.name')
                         ->label('Customer'),
@@ -29,9 +28,7 @@ class OrderInfolist
                     TextEntry::make('user.email')
                         ->label('Email'),
 
-                    TextEntry::make('refunded_amount')
-                        ->label('Refunded')
-                        ->money('USD'),
+                    TextEntry::make('refunded_cents')->label('Refunded')->money('USD', divideBy: 100),
 
                     TextEntry::make('paid_at')
                         ->dateTime()
@@ -55,8 +52,7 @@ class OrderInfolist
                                 ->label('Variant')
                                 ->placeholder('—'),
                             TextEntry::make('quantity'),
-                            TextEntry::make('price')
-                                ->money('USD'),
+                            TextEntry::make('price_cents')->money('USD', divideBy: 100),
                         ])
                         ->columns(4),
                 ]),
@@ -65,8 +61,7 @@ class OrderInfolist
                 ->schema([
                     RepeatableEntry::make('refunds')
                         ->schema([
-                            TextEntry::make('amount')
-                                ->money('USD'),
+                            TextEntry::make('amount_cents')->money('USD', divideBy: 100),
                             TextEntry::make('status')
                                 ->badge(),
                             TextEntry::make('reason'),
