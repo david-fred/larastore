@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Order;
+
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
+
 use App\Actions\Orders\HandleStripeCheckoutCompleted;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;

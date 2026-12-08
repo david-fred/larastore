@@ -2,6 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\OrderItem;
+use App\Models\Refund;
+use App\Models\User;
+
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;

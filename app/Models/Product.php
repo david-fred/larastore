@@ -2,6 +2,12 @@
 
 namespace App\Models;
 
+use App\Models\Category;
+use App\Models\ProductImage;
+use App\Models\ProductVariant;
+use App\Models\ProductVariationType;
+use App\Models\Vendor;
+
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;

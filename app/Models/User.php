@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Order;
+use App\Models\Vendor;
+
 use Database\Factories\UserFactory;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Filament\Models\Contracts\FilamentUser;

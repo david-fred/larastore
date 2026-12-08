@@ -2,6 +2,10 @@
 
 namespace App\Actions\Products;
 
+use App\Actions\Products\GenerateProductVariants;
+use App\Actions\Products\SyncProductImages;
+use App\Actions\Products\SyncProductVariationTypes;
+
 use App\Models\Product;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;

@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
+
 use App\Actions\Orders\FindCustomerOrder;
 use App\Actions\Orders\ListCustomerOrders;
 use App\Models\Order;

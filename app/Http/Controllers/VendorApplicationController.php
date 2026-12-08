@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller;
+
 use App\Actions\Vendors\ApplyForVendor;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
