@@ -6,7 +6,7 @@ use App\Actions\Products\SyncOptionImages;
 
 use App\Domains\Catalog\Models\Product;
 use App\Models\ProductVariationOption;
-use App\Models\ProductVariationType;
+use App\Domains\Catalog\Models\ProductVariationType;
 
 class SyncProductVariationTypes
 {

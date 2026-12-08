@@ -5,7 +5,7 @@ namespace App\Domains\Catalog\Models;
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\ProductImage;
 use App\Models\ProductVariant;
-use App\Models\ProductVariationType;
+use App\Domains\Catalog\Models\ProductVariationType;
 use App\Models\Vendor;
 
 use App\Support\Money;
