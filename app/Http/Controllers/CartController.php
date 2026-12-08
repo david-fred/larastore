@@ -29,7 +29,7 @@ class CartController extends Controller
 
         $variant = $findVariant->handle($validated['variant_id']);
 
-        $addToCart->handle($variant, $validated['quantity'] ?? 1);
+        $addToCart->handle($variant->id, $validated['quantity'] ?? 1);
 
         return back();
     }
