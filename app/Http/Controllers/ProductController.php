@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 
 use App\Actions\Products\FindActiveProductBySlug;
 use App\Actions\Products\ListActiveProducts;
-use App\Models\Category;
+use App\Domains\Catalog\Models\Category;
 use App\Models\Product;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Inertia\Inertia;

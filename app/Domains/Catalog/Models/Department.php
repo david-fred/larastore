@@ -2,7 +2,7 @@
 
 namespace App\Domains\Catalog\Models;
 
-use App\Models\Category;
+use App\Domains\Catalog\Models\Category;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;

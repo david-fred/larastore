@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Models\Category;
+use App\Domains\Catalog\Models\Category;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use App\Models\ProductVariationType;

@@ -2,7 +2,7 @@
 
 namespace App\Actions\Categories;
 
-use App\Models\Category;
+use App\Domains\Catalog\Models\Category;
 use Illuminate\Support\Str;
 
 class UpdateCategory

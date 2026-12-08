@@ -4,7 +4,7 @@ namespace App\Filament\Resources\Categories\Pages;
 
 use App\Actions\Categories\UpdateCategory;
 use App\Filament\Resources\Categories\CategoryResource;
-use App\Models\Category;
+use App\Domains\Catalog\Models\Category;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
