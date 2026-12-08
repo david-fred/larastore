@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\Orders\Pages;
 
-use App\Actions\Orders\MarkOrderShipped;
+use App\Domains\Orders\Actions\MarkOrderShipped;
 use App\Actions\Orders\RefundOrder;
 use App\Filament\Resources\Orders\OrderResource;
 use App\Domains\Orders\Models\Order;
