@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 
 use App\Domains\Orders\Actions\ConfirmCheckoutSuccess;
 use App\Domains\Orders\Actions\CreateOrderFromCart;
-use App\Actions\Orders\CreateStripeCheckout;
+use App\Domains\Orders\Actions\CreateStripeCheckout;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
