@@ -3,7 +3,7 @@
 namespace App\Domains\Catalog\Actions;
 
 use App\Actions\Products\GenerateProductVariants;
-use App\Actions\Products\SyncProductImages;
+use App\Domains\Catalog\Actions\SyncProductImages;
 use App\Actions\Products\SyncProductVariationTypes;
 
 use App\Domains\Catalog\Models\Product;
