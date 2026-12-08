@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 
 use App\Actions\Orders\FindCustomerOrder;
-use App\Actions\Orders\ListCustomerOrders;
+use App\Domains\Orders\Actions\ListCustomerOrders;
 use App\Domains\Orders\Models\Order;
 use App\Support\Money;
 use Carbon\CarbonInterface;
