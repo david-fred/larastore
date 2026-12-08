@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\Products;
+namespace App\Domains\Catalog\Actions;
 
 use App\Domains\Catalog\Models\ProductVariationOption;
 use Illuminate\Support\Facades\Storage;
