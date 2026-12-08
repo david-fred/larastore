@@ -2,7 +2,7 @@
 
 namespace App\Actions\Orders;
 
-use App\Mail\OrderConfirmation;
+use App\Domains\Orders\Mail\OrderConfirmation;
 use App\Domains\Orders\Models\Order;
 use App\Domains\Catalog\Models\ProductVariant;
 use Illuminate\Support\Facades\DB;

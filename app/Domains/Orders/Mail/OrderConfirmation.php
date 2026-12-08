@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Mail;
+namespace App\Domains\Orders\Mail;
 
 use App\Domains\Orders\Models\Order;
 use Illuminate\Bus\Queueable;
