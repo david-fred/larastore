@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\Products\RelationManagers;
 
-use App\Actions\Products\BulkUpdateVariants;
+use App\Domains\Catalog\Actions\BulkUpdateVariants;
 use App\Support\Money;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
