@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Support;
+namespace App\Domains\Catalog\Support;
 
 use App\Domains\Catalog\Models\Product;
 
