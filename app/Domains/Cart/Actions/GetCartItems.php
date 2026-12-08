@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\Cart;
+namespace App\Domains\Cart\Actions;
 
 use App\Domains\Catalog\Models\ProductVariant;
 use App\Support\Money;
