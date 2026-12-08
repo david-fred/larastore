@@ -36,7 +36,7 @@ empty=$(find app -type d -empty 2>/dev/null || true)
 if [ -z "$empty" ]; then ok "no empty folders"; else flag "empty folders:"; echo "$empty" | sed 's/^/          /'; fi
 
 section "Old namespaces still referenced"
-stale=$(grep -rnE 'App\\(Models\\(Department|Category|Product|ProductImage|ProductVariationType|ProductVariationOption|ProductVariant|Vendor|Order|OrderItem|Refund)([^A-Za-z]|$)|Actions\\(Products|Cart|Vendors|Orders)\\|Policies\\|Mail\\OrderConfirmation|Support\\ProductFormData)' app routes config database bootstrap tests 2>/dev/null || true)
+stale=$(grep -rnE 'App\\(Models\\(Department|Category|Product|ProductImage|ProductVariationType|ProductVariationOption|ProductVariant|Vendor|Order|OrderItem|Refund)([^A-Za-z]|$)|Actions\\(Products|Categories|Cart|Vendors|Orders)\\|Policies\\|Mail\\OrderConfirmation|Support\\ProductFormData)' app routes config database bootstrap tests 2>/dev/null || true)
 if [ -z "$stale" ]; then ok "none"; else flag "old namespaces still referenced:"; echo "$stale" | sed 's/^/          /'; fi
 
 section "Scripts"
