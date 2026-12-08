@@ -3,7 +3,7 @@
 namespace App\Actions\Vendors;
 
 use App\Models\User;
-use App\Models\Vendor;
+use App\Domains\Vendors\Models\Vendor;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 

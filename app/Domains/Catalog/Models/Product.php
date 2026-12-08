@@ -6,7 +6,7 @@ use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\ProductImage;
 use App\Domains\Catalog\Models\ProductVariant;
 use App\Domains\Catalog\Models\ProductVariationType;
-use App\Models\Vendor;
+use App\Domains\Vendors\Models\Vendor;
 
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Casts\Attribute;

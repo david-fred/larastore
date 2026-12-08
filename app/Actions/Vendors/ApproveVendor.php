@@ -2,7 +2,7 @@
 
 namespace App\Actions\Vendors;
 
-use App\Models\Vendor;
+use App\Domains\Vendors\Models\Vendor;
 use Illuminate\Support\Facades\DB;
 
 class ApproveVendor

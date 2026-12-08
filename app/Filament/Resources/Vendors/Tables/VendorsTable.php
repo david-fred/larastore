@@ -4,7 +4,7 @@ namespace App\Filament\Resources\Vendors\Tables;
 
 use App\Actions\Vendors\ApproveVendor;
 use App\Actions\Vendors\SuspendVendor;
-use App\Models\Vendor;
+use App\Domains\Vendors\Models\Vendor;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\TextColumn;
