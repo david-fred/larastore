@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 
-use App\Actions\Cart\AddToCart;
+use App\Domains\Cart\Actions\AddToCart;
 use App\Actions\Cart\GetCartItems;
 use App\Actions\Cart\RemoveFromCart;
 use App\Actions\Cart\UpdateCartItem;
