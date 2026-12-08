@@ -3,7 +3,7 @@
 namespace App\Actions\Orders;
 
 use App\Domains\Orders\Models\Order;
-use App\Models\Refund;
+use App\Domains\Orders\Models\Refund;
 use App\Models\User;
 use App\Support\Money;
 use Illuminate\Support\Facades\DB;
