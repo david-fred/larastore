@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\Products\Pages;
 
-use App\Actions\Products\StoreProduct;
+use App\Domains\Catalog\Actions\StoreProduct;
 use App\Filament\Resources\Products\ProductResource;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
