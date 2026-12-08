@@ -2,7 +2,7 @@
 
 namespace App\Domains\Orders\Actions;
 
-use App\Domains\Catalog\Models\ProductVariant;
+use App\Domains\Catalog\Actions\ReduceVariantStock;
 use App\Domains\Orders\Mail\OrderConfirmation;
 use App\Domains\Orders\Models\Order;
 use Illuminate\Support\Facades\DB;
@@ -20,7 +20,7 @@ class HandleStripeCheckoutCompleted
         }
 
         // Returns the order only when this call is the one that marked it paid
-        $justPaid = DB::transaction(function () use ($order) {
+        $justPaid = DB::transaction(function () use ($order, $session) {
             // Webhooks can be retried, so only process an order once
             $order = Order::whereKey($order->id)->lockForUpdate()->first();
 
@@ -50,11 +50,7 @@ class HandleStripeCheckoutCompleted
                     continue;
                 }
 
-                $variant = ProductVariant::whereKey($item->product_variant_id)->lockForUpdate()->first();
-
-                if ($variant) {
-                    $variant->decrement('quantity', min($item->quantity, $variant->quantity));
-                }
+                app(ReduceVariantStock::class)->handle($item->product_variant_id, $item->quantity);
             }
 
             return $order;
