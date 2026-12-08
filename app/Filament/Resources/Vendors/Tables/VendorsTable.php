@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\Vendors\Tables;
 
-use App\Actions\Vendors\ApproveVendor;
+use App\Domains\Vendors\Actions\ApproveVendor;
 use App\Actions\Vendors\SuspendVendor;
 use App\Domains\Vendors\Models\Vendor;
 use Filament\Actions\Action;

@@ -2,7 +2,7 @@
 
 namespace Tests\Feature;
 
-use App\Actions\Vendors\ApproveVendor;
+use App\Domains\Vendors\Actions\ApproveVendor;
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Department;
 use App\Domains\Catalog\Models\Product;
