@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\Cart;
+namespace App\Domains\Cart\Actions;
 
 class RemoveFromCart
 {
