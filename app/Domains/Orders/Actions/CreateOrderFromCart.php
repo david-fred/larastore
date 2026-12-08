@@ -2,7 +2,7 @@
 
 namespace App\Domains\Orders\Actions;
 
-use App\Domains\Catalog\Models\ProductVariant;
+use App\Domains\Catalog\Actions\LoadVariantSnapshots;
 use App\Domains\Orders\Models\Order;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -22,11 +22,8 @@ class CreateOrderFromCart
         }
 
         return DB::transaction(function () use ($user, $cart) {
-            $variants = ProductVariant::whereIn('id', array_keys($cart))
-                ->whereHas('product', fn ($query) => $query->where('active', true))
-                ->with('product')
-                ->lockForUpdate()
-                ->get();
+            // Locked snapshots: stock can't change between this check and the order being saved
+            $variants = app(LoadVariantSnapshots::class)->handle(array_keys($cart), lockForUpdate: true);
 
             $order = Order::create([
                 'user_id' => $user->id,
@@ -37,25 +34,25 @@ class CreateOrderFromCart
             $totalCents = 0;
 
             foreach ($variants as $variant) {
-                $quantity = $cart[$variant->id];
+                $quantity = $cart[$variant['id']];
 
-                if ($quantity > $variant->quantity) {
+                if ($quantity > $variant['stock']) {
                     throw ValidationException::withMessages([
-                        'cart' => "Only {$variant->quantity} of {$variant->display_name} in stock.",
+                        'cart' => "Only {$variant['stock']} of {$variant['display_name']} in stock.",
                     ]);
                 }
 
-                // Snapshot the cents, so later price changes never alter this order
+                // Snapshot the title, label and cents, so later changes never alter this order
                 $order->items()->create([
-                    'product_id' => $variant->product_id,
-                    'product_variant_id' => $variant->id,
-                    'title' => $variant->product->title,
-                    'variant_label' => $variant->label,
-                    'price_cents' => $variant->price_cents,
+                    'product_id' => $variant['product_id'],
+                    'product_variant_id' => $variant['id'],
+                    'title' => $variant['title'],
+                    'variant_label' => $variant['label'],
+                    'price_cents' => $variant['price_cents'],
                     'quantity' => $quantity,
                 ]);
 
-                $totalCents += $variant->price_cents * $quantity;
+                $totalCents += $variant['price_cents'] * $quantity;
             }
 
             if ($order->items()->count() === 0) {
