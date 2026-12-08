@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\Orders\Pages;
 
 use App\Domains\Orders\Actions\MarkOrderShipped;
-use App\Actions\Orders\RefundOrder;
+use App\Domains\Orders\Actions\RefundOrder;
 use App\Filament\Resources\Orders\OrderResource;
 use App\Domains\Orders\Models\Order;
 use App\Support\Money;
