@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\Products;
+namespace App\Domains\Catalog\Actions;
 
 use App\Domains\Catalog\Models\ProductVariant;
 
