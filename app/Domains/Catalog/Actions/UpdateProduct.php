@@ -2,7 +2,7 @@
 
 namespace App\Domains\Catalog\Actions;
 
-use App\Actions\Products\GenerateProductVariants;
+use App\Domains\Catalog\Actions\GenerateProductVariants;
 use App\Domains\Catalog\Actions\SyncProductImages;
 use App\Domains\Catalog\Actions\SyncProductVariationTypes;
 
