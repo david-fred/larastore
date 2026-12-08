@@ -2,7 +2,7 @@
 
 namespace App\Actions\Products;
 
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use Illuminate\Pagination\LengthAwarePaginator;
 
 class ListActiveProducts

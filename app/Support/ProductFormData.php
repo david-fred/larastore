@@ -2,7 +2,7 @@
 
 namespace App\Support;
 
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 
 class ProductFormData
 {

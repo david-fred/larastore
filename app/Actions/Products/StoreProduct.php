@@ -6,7 +6,7 @@ use App\Actions\Products\GenerateProductVariants;
 use App\Actions\Products\SyncProductImages;
 use App\Actions\Products\SyncProductVariationTypes;
 
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;

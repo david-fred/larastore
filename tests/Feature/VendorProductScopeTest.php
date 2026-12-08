@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Actions\Vendors\ApproveVendor;
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Department;
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use App\Models\User;
 use App\Models\Vendor;
 use Illuminate\Foundation\Testing\RefreshDatabase;

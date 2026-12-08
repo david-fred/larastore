@@ -8,7 +8,7 @@ use App\Filament\Resources\Products\Tables\ProductsTable;
 use App\Filament\Vendor\Resources\Products\Pages\CreateProduct;
 use App\Filament\Vendor\Resources\Products\Pages\EditProduct;
 use App\Filament\Vendor\Resources\Products\Pages\ListProducts;
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;

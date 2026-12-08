@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use App\Models\User;
 
 class ProductPolicy

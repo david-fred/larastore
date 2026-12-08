@@ -4,7 +4,7 @@ namespace App\Filament\Resources\Products\Pages;
 
 use App\Actions\Products\UpdateProduct;
 use App\Filament\Resources\Products\ProductResource;
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use App\Support\ProductFormData;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;

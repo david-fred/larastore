@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Models\Product;
+use App\Domains\Catalog\Models\Product;
 use App\Models\ProductVariationOption;
 
 use Illuminate\Database\Eloquent\Model;
