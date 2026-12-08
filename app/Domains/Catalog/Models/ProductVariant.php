@@ -2,9 +2,6 @@
 
 namespace App\Domains\Catalog\Models;
 
-use App\Domains\Catalog\Models\Product;
-use App\Domains\Catalog\Models\ProductVariationOption;
-
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
