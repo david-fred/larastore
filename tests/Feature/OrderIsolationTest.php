@@ -16,7 +16,7 @@ class OrderIsolationTest extends TestCase
     {
         return Order::create([
             'user_id' => $user->id,
-            'reference' => 'LS-' . strtoupper(Str::random(8)),
+            'reference' => 'LS-'.strtoupper(Str::random(8)),
             'status' => 'paid',
             'total' => 10,
         ]);

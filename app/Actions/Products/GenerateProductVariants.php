@@ -1,6 +1,5 @@
 <?php
 
-
 namespace App\Actions\Products;
 
 use App\Models\Product;
@@ -12,8 +11,8 @@ class GenerateProductVariants
         $groups = $product->variationTypes()
             ->with('options')
             ->get()
-            ->map(fn($type) => $type->options->pluck('id')->all())
-            ->filter(fn(array $ids) => count($ids) > 0)
+            ->map(fn ($type) => $type->options->pluck('id')->all())
+            ->filter(fn (array $ids) => count($ids) > 0)
             ->values()
             ->all();
 
@@ -30,8 +29,9 @@ class GenerateProductVariants
             $key = $this->key($variant->options->pluck('id')->all());
 
             // Delete variants whose options were removed, plus duplicates
-            if (!array_key_exists($key, $wanted) || array_key_exists($key, $seen)) {
+            if (! array_key_exists($key, $wanted) || array_key_exists($key, $seen)) {
                 $variant->delete();
+
                 continue;
             }
 

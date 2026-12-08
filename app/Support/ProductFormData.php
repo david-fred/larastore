@@ -31,6 +31,7 @@ class ProductFormData
             ->all();
 
         $data['price'] = $product->price;
+
         return $data;
     }
 }

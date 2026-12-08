@@ -20,11 +20,11 @@ final class Money
         $sign = $cents < 0 ? '-' : '';
         $abs = abs($cents);
 
-        return $sign . intdiv($abs, 100) . '.' . str_pad((string) ($abs % 100), 2, '0', STR_PAD_LEFT);
+        return $sign.intdiv($abs, 100).'.'.str_pad((string) ($abs % 100), 2, '0', STR_PAD_LEFT);
     }
 
     public static function format(int $cents): string
     {
-        return '$' . self::toDecimal($cents);
+        return '$'.self::toDecimal($cents);
     }
 }

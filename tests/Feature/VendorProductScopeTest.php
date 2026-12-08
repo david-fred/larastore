@@ -32,7 +32,7 @@ class VendorProductScopeTest extends TestCase
         app(ApproveVendor::class)->handle(Vendor::create([
             'user_id' => $user->id,
             'store_name' => $name,
-            'slug' => Str::slug($name) . '-' . Str::lower(Str::random(4)),
+            'slug' => Str::slug($name).'-'.Str::lower(Str::random(4)),
         ]));
 
         return $user->fresh();
@@ -42,14 +42,14 @@ class VendorProductScopeTest extends TestCase
     {
         $department = Department::create([
             'name' => 'Tech',
-            'slug' => 'tech-' . Str::random(4),
+            'slug' => 'tech-'.Str::random(4),
             'active' => true,
         ]);
 
         $category = Category::create([
             'department_id' => $department->id,
             'name' => 'Phones',
-            'slug' => 'phones-' . Str::random(4),
+            'slug' => 'phones-'.Str::random(4),
             'active' => true,
         ]);
 
@@ -57,7 +57,7 @@ class VendorProductScopeTest extends TestCase
             'vendor_id' => $seller->vendor->id,
             'category_id' => $category->id,
             'title' => 'Phone',
-            'slug' => 'phone-' . Str::random(6),
+            'slug' => 'phone-'.Str::random(6),
             'price' => 100,
             'quantity' => 5,
             'active' => true,

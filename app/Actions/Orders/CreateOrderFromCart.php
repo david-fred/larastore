@@ -30,7 +30,7 @@ class CreateOrderFromCart
 
             $order = Order::create([
                 'user_id' => $user->id,
-                'reference' => 'LS-' . strtoupper(Str::random(8)),
+                'reference' => 'LS-'.strtoupper(Str::random(8)),
                 'total_cents' => 0,
             ]);
 

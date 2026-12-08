@@ -40,5 +40,4 @@ class EditProduct extends EditRecord
     {
         return static::getResource()::getUrl('edit', ['record' => $this->record]);
     }
-
 }

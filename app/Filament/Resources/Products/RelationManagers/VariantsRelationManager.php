@@ -2,8 +2,8 @@
 
 namespace App\Filament\Resources\Products\RelationManagers;
 
-use App\Support\Money;
 use App\Actions\Products\BulkUpdateVariants;
+use App\Support\Money;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\EditAction;

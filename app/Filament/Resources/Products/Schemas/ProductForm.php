@@ -2,15 +2,14 @@
 
 namespace App\Filament\Resources\Products\Schemas;
 
-use Filament\Forms\Components\Select;
-use Filament\Forms\Components\TextInput;
-use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\Toggle;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Repeater;
-use Filament\Schemas\Components\Utilities\Get;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
-use Filament\Forms\Components\FileUpload;
 
 class ProductForm
 {
@@ -32,11 +31,11 @@ class ProductForm
                     ->dehydrated(fn () => auth()->user()?->hasRole('admin')),
                 TextInput::make('title')
                     ->required()
-                ->maxLength(255),
+                    ->maxLength(255),
                 TextInput::make('slug')
                     ->unique(ignoreRecord: true)
                     ->helperText('Leave empty to generate from the title.'),
-                   // ->required(),
+                // ->required(),
                 Textarea::make('description')
                     ->rows(5)
                     ->columnSpanFull(),
@@ -51,8 +50,8 @@ class ProductForm
                     ->minValue(0)
                     ->default(0),
                 Toggle::make('active')
-                ->default(true),
-                   // ->required(),
+                    ->default(true),
+                // ->required(),
                 Repeater::make('gallery')
                     ->label('General images (shown for every variant)')
                     ->schema([

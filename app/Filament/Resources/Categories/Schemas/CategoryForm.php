@@ -16,14 +16,14 @@ class CategoryForm
                 Select::make('department_id')
                     ->relationship('department', 'name')
                     ->required()
-                ->searchable()
-                ->preload(),
+                    ->searchable()
+                    ->preload(),
                 TextInput::make('name')
                     ->required()
-                ->maxLength(255),
+                    ->maxLength(255),
                 TextInput::make('slug')
                     ->unique(ignoreRecord: true)
-                ->helperText('Leave empty to generate from the name.'),
+                    ->helperText('Leave empty to generate from the name.'),
                 Toggle::make('active')
                     ->default(true),
             ]);

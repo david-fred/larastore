@@ -3,9 +3,9 @@
 namespace App\Filament\Resources\Products\Pages;
 
 use App\Actions\Products\StoreProduct;
-use Illuminate\Database\Eloquent\Model;
 use App\Filament\Resources\Products\ProductResource;
 use Filament\Resources\Pages\CreateRecord;
+use Illuminate\Database\Eloquent\Model;
 
 class CreateProduct extends CreateRecord
 {

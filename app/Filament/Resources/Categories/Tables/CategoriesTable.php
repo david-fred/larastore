@@ -17,10 +17,10 @@ class CategoriesTable
             ->columns([
                 TextColumn::make('department.name')
                     ->searchable()
-                ->sortable(),
+                    ->sortable(),
                 TextColumn::make('name')
                     ->searchable()
-                ->sortable(),
+                    ->sortable(),
                 TextColumn::make('department.name')
                     ->label('Department')
                     ->sortable(),

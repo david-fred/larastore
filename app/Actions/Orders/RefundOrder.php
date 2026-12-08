@@ -28,7 +28,7 @@ class RefundOrder
 
             if ($amountCents <= 0 || $amountCents > $order->refundableCents()) {
                 throw ValidationException::withMessages([
-                    'amount' => 'Refund must be more than $0 and no more than ' . Money::format($order->refundableCents()) . '.',
+                    'amount' => 'Refund must be more than $0 and no more than '.Money::format($order->refundableCents()).'.',
                 ]);
             }
 
@@ -52,7 +52,7 @@ class RefundOrder
                         'refund_id' => $refund->id,
                     ],
                 ],
-                ['idempotency_key' => 'refund-' . $refund->id],
+                ['idempotency_key' => 'refund-'.$refund->id],
             );
         } catch (ApiErrorException $e) {
             Log::error('Stripe refund failed', ['refund_id' => $refund->id, 'message' => $e->getMessage()]);

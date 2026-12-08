@@ -43,7 +43,7 @@ class CreateStripeCheckout
                 'metadata' => [
                     'order_id' => $order->id,
                 ],
-                'success_url' => route('checkout.success') . '?session_id={CHECKOUT_SESSION_ID}',
+                'success_url' => route('checkout.success').'?session_id={CHECKOUT_SESSION_ID}',
                 'cancel_url' => route('cart.index'),
             ]);
         } catch (ApiErrorException $e) {

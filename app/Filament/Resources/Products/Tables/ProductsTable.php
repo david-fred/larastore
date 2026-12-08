@@ -5,8 +5,8 @@ namespace App\Filament\Resources\Products\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\IconColumn;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
@@ -17,7 +17,7 @@ class ProductsTable
     {
 
         return $table
-            ->modifyQueryUsing(fn (Builder $query) => $query->with(['images', 'category', 'variants', 'vendor',]))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['images', 'category', 'variants', 'vendor']))
             ->columns([
                 ImageColumn::make('thumbnail')
                     ->label('Image')
@@ -33,7 +33,7 @@ class ProductsTable
                 TextColumn::make('category.name')
                     ->label('Category')
                     ->searchable()
-                ->sortable(),
+                    ->sortable(),
                 TextColumn::make('slug')
                     ->searchable(),
                 TextColumn::make('price_cents')

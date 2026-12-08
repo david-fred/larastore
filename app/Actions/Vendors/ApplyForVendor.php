@@ -20,7 +20,7 @@ class ApplyForVendor
         return Vendor::create([
             'user_id' => $user->id,
             'store_name' => trim($data['store_name']),
-            'slug' => Str::slug($data['store_name']) . '-' . Str::lower(Str::random(4)),
+            'slug' => Str::slug($data['store_name']).'-'.Str::lower(Str::random(4)),
             'description' => $data['description'] ?? null,
         ]);
     }

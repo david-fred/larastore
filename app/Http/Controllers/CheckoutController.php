@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Orders\ConfirmCheckoutSuccess;
 use App\Actions\Orders\CreateOrderFromCart;
 use App\Actions\Orders\CreateStripeCheckout;
-use App\Actions\Orders\ConfirmCheckoutSuccess;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;

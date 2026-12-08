@@ -9,7 +9,6 @@ class Department extends Model
 {
     protected $fillable = ['name', 'slug', 'active'];
 
-
     public function categories(): HasMany
     {
         return $this->hasMany(Category::class);

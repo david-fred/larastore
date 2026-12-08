@@ -2,7 +2,6 @@
 
 namespace App\Actions\Cart;
 
-
 use App\Models\ProductVariant;
 use Illuminate\Validation\ValidationException;
 
