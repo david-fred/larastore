@@ -5,7 +5,7 @@ namespace App\Actions\Products;
 use App\Actions\Products\SyncOptionImages;
 
 use App\Domains\Catalog\Models\Product;
-use App\Models\ProductVariationOption;
+use App\Domains\Catalog\Models\ProductVariationOption;
 use App\Domains\Catalog\Models\ProductVariationType;
 
 class SyncProductVariationTypes

@@ -2,7 +2,7 @@
 
 namespace App\Actions\Products;
 
-use App\Models\ProductVariationOption;
+use App\Domains\Catalog\Models\ProductVariationOption;
 use Illuminate\Support\Facades\Storage;
 
 class SyncOptionImages

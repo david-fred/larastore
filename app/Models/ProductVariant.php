@@ -3,7 +3,7 @@
 namespace App\Models;
 
 use App\Domains\Catalog\Models\Product;
-use App\Models\ProductVariationOption;
+use App\Domains\Catalog\Models\ProductVariationOption;
 
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Casts\Attribute;
