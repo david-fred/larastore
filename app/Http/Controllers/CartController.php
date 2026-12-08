@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Domains\Cart\Actions\AddToCart;
 use App\Actions\Cart\GetCartItems;
 use App\Actions\Cart\RemoveFromCart;
-use App\Actions\Cart\UpdateCartItem;
+use App\Domains\Cart\Actions\UpdateCartItem;
 use App\Domains\Catalog\Actions\FindActiveVariant;
 use App\Domains\Catalog\Models\ProductVariant;
 use Illuminate\Http\RedirectResponse;
