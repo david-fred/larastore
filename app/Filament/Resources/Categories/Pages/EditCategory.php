@@ -2,7 +2,7 @@
 
 namespace App\Filament\Resources\Categories\Pages;
 
-use App\Actions\Categories\UpdateCategory;
+use App\Domains\Catalog\Actions\UpdateCategory;
 use App\Filament\Resources\Categories\CategoryResource;
 use App\Domains\Catalog\Models\Category;
 use Filament\Actions\DeleteAction;
