@@ -2,7 +2,7 @@
 
 namespace App\Actions\Orders;
 
-use App\Models\Order;
+use App\Domains\Orders\Models\Order;
 use App\Models\OrderItem;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;

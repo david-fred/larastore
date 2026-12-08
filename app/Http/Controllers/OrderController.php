@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 
 use App\Actions\Orders\FindCustomerOrder;
 use App\Actions\Orders\ListCustomerOrders;
-use App\Models\Order;
+use App\Domains\Orders\Models\Order;
 use App\Support\Money;
 use Carbon\CarbonInterface;
 use Illuminate\Http\Request;

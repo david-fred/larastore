@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Domains\Orders\Models;
 
 use App\Models\OrderItem;
 use App\Models\Refund;

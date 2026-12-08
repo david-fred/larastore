@@ -5,7 +5,7 @@ namespace App\Filament\Resources\Orders\Pages;
 use App\Actions\Orders\MarkOrderShipped;
 use App\Actions\Orders\RefundOrder;
 use App\Filament\Resources\Orders\OrderResource;
-use App\Models\Order;
+use App\Domains\Orders\Models\Order;
 use App\Support\Money;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;

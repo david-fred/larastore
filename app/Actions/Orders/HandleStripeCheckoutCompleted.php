@@ -3,7 +3,7 @@
 namespace App\Actions\Orders;
 
 use App\Mail\OrderConfirmation;
-use App\Models\Order;
+use App\Domains\Orders\Models\Order;
 use App\Domains\Catalog\Models\ProductVariant;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;

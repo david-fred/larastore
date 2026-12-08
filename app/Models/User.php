@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Models\Order;
+use App\Domains\Orders\Models\Order;
 use App\Domains\Vendors\Models\Vendor;
 
 use Database\Factories\UserFactory;
