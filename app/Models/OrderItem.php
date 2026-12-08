@@ -4,7 +4,7 @@ namespace App\Models;
 
 use App\Models\Order;
 use App\Domains\Catalog\Models\Product;
-use App\Models\ProductVariant;
+use App\Domains\Catalog\Models\ProductVariant;
 
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Casts\Attribute;

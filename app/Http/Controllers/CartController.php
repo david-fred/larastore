@@ -9,7 +9,7 @@ use App\Actions\Cart\GetCartItems;
 use App\Actions\Cart\RemoveFromCart;
 use App\Actions\Cart\UpdateCartItem;
 use App\Actions\Products\FindActiveVariant;
-use App\Models\ProductVariant;
+use App\Domains\Catalog\Models\ProductVariant;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;

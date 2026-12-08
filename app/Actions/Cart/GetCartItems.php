@@ -2,7 +2,7 @@
 
 namespace App\Actions\Cart;
 
-use App\Models\ProductVariant;
+use App\Domains\Catalog\Models\ProductVariant;
 use App\Support\Money;
 
 class GetCartItems

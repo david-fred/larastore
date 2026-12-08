@@ -3,7 +3,7 @@
 namespace App\Actions\Orders;
 
 use App\Models\Order;
-use App\Models\ProductVariant;
+use App\Domains\Catalog\Models\ProductVariant;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;

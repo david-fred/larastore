@@ -2,7 +2,7 @@
 
 namespace App\Actions\Cart;
 
-use App\Models\ProductVariant;
+use App\Domains\Catalog\Models\ProductVariant;
 use Illuminate\Validation\ValidationException;
 
 class AddToCart

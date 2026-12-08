@@ -2,7 +2,7 @@
 
 namespace App\Actions\Products;
 
-use App\Models\ProductVariant;
+use App\Domains\Catalog\Models\ProductVariant;
 
 class FindActiveVariant
 {
