@@ -27,7 +27,6 @@ step() {
     if ! php artisan test > /tmp/domain-step-test.log 2>&1; then
         echo ""
         echo "FAILED: ${message}"
-        echo "The tests failed after this change. Nothing was committed for it."
         echo "Read /tmp/domain-step-test.log, fix the problem, then run:"
         echo "  git add -u && git commit -m \"${message}\""
         echo "Then run this script again to continue."
@@ -39,10 +38,8 @@ step() {
     echo "Committed: ${message}"
 }
 
-# Make every same-folder reference explicit first, so moves can't break them
 step "Make same-folder class references explicit" imports
 
-# Catalog: models and policy
 step "Move Department into the Catalog domain" move 'App\Models\Department' 'App\Domains\Catalog\Models\Department'
 step "Move Category into the Catalog domain" move 'App\Models\Category' 'App\Domains\Catalog\Models\Category'
 step "Move Product into the Catalog domain" move 'App\Models\Product' 'App\Domains\Catalog\Models\Product'
@@ -53,7 +50,6 @@ step "Move ProductVariant into the Catalog domain" move 'App\Models\ProductVaria
 step "Move ProductPolicy into the Catalog domain" move 'App\Policies\ProductPolicy' 'App\Domains\Catalog\Policies\ProductPolicy'
 step "Attach ProductPolicy to Product explicitly" attach-policy 'App\Domains\Catalog\Models\Product' 'App\Domains\Catalog\Policies\ProductPolicy'
 
-# Catalog actions
 step "Move StoreProduct into the Catalog domain" move 'App\Actions\Products\StoreProduct' 'App\Domains\Catalog\Actions\StoreProduct'
 step "Move UpdateProduct into the Catalog domain" move 'App\Actions\Products\UpdateProduct' 'App\Domains\Catalog\Actions\UpdateProduct'
 step "Move ListActiveProducts into the Catalog domain" move 'App\Actions\Products\ListActiveProducts' 'App\Domains\Catalog\Actions\ListActiveProducts'
@@ -66,19 +62,16 @@ step "Move GenerateProductVariants into the Catalog domain" move 'App\Actions\Pr
 step "Move BulkUpdateVariants into the Catalog domain" move 'App\Actions\Products\BulkUpdateVariants' 'App\Domains\Catalog\Actions\BulkUpdateVariants'
 step "Move ProductFormData into the Catalog domain" move 'App\Support\ProductFormData' 'App\Domains\Catalog\Support\ProductFormData'
 
-# Vendors
 step "Move Vendor into the Vendors domain" move 'App\Models\Vendor' 'App\Domains\Vendors\Models\Vendor'
 step "Move ApplyForVendor into the Vendors domain" move 'App\Actions\Vendors\ApplyForVendor' 'App\Domains\Vendors\Actions\ApplyForVendor'
 step "Move ApproveVendor into the Vendors domain" move 'App\Actions\Vendors\ApproveVendor' 'App\Domains\Vendors\Actions\ApproveVendor'
 step "Move SuspendVendor into the Vendors domain" move 'App\Actions\Vendors\SuspendVendor' 'App\Domains\Vendors\Actions\SuspendVendor'
 
-# Cart
 step "Move AddToCart into the Cart domain" move 'App\Actions\Cart\AddToCart' 'App\Domains\Cart\Actions\AddToCart'
 step "Move UpdateCartItem into the Cart domain" move 'App\Actions\Cart\UpdateCartItem' 'App\Domains\Cart\Actions\UpdateCartItem'
 step "Move RemoveFromCart into the Cart domain" move 'App\Actions\Cart\RemoveFromCart' 'App\Domains\Cart\Actions\RemoveFromCart'
 step "Move GetCartItems into the Cart domain" move 'App\Actions\Cart\GetCartItems' 'App\Domains\Cart\Actions\GetCartItems'
 
-# Orders
 step "Move Order into the Orders domain" move 'App\Models\Order' 'App\Domains\Orders\Models\Order'
 step "Move OrderItem into the Orders domain" move 'App\Models\OrderItem' 'App\Domains\Orders\Models\OrderItem'
 step "Move Refund into the Orders domain" move 'App\Models\Refund' 'App\Domains\Orders\Models\Refund'
