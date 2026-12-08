@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+#[\Illuminate\Database\Eloquent\Attributes\UsePolicy(\App\Domains\Catalog\Policies\ProductPolicy::class)]
 class Product extends Model
 {
     protected $fillable = [
