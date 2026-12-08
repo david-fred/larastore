@@ -2,7 +2,7 @@
 
 namespace App\Filament\Vendor\Resources\Products\Pages;
 
-use App\Actions\Products\UpdateProduct;
+use App\Domains\Catalog\Actions\UpdateProduct;
 use App\Filament\Vendor\Resources\Products\ProductResource;
 use App\Domains\Catalog\Models\Product;
 use App\Support\ProductFormData;

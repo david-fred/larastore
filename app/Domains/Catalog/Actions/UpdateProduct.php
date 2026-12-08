@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\Products;
+namespace App\Domains\Catalog\Actions;
 
 use App\Actions\Products\GenerateProductVariants;
 use App\Actions\Products\SyncProductImages;
