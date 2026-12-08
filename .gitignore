@@ -28,3 +28,7 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Local databases and backups never belong in git
+/database/*.sqlite
+*.sqlite
