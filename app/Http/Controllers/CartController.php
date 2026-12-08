@@ -40,7 +40,7 @@ class CartController extends Controller
             'quantity' => ['required', 'integer', 'min:0'],
         ]);
 
-        $updateCartItem->handle($variant, $validated['quantity']);
+        $updateCartItem->handle($variant->id, $validated['quantity']);
 
         return back();
     }

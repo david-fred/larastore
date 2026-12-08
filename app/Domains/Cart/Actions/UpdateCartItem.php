@@ -2,29 +2,37 @@
 
 namespace App\Domains\Cart\Actions;
 
-use App\Domains\Catalog\Models\ProductVariant;
+use App\Domains\Catalog\Actions\LoadVariantSnapshots;
 use Illuminate\Validation\ValidationException;
 
 class UpdateCartItem
 {
-    public function handle(ProductVariant $variant, int $quantity): void
+    public function handle(int $variantId, int $quantity): void
     {
         $cart = session('cart', []);
 
         if ($quantity === 0) {
-            unset($cart[$variant->id]);
+            unset($cart[$variantId]);
             session(['cart' => $cart]);
 
             return;
         }
 
-        if ($quantity > $variant->quantity) {
+        $variant = app(LoadVariantSnapshots::class)->handle([$variantId])->get($variantId);
+
+        if (! $variant) {
             throw ValidationException::withMessages([
-                'quantity' => "Only {$variant->quantity} of {$variant->display_name} are in stock.",
+                'quantity' => 'This item is no longer available.',
             ]);
         }
 
-        $cart[$variant->id] = $quantity;
+        if ($quantity > $variant['stock']) {
+            throw ValidationException::withMessages([
+                'quantity' => "Only {$variant['stock']} of {$variant['display_name']} are in stock.",
+            ]);
+        }
+
+        $cart[$variantId] = $quantity;
 
         session(['cart' => $cart]);
     }
