@@ -2,9 +2,6 @@
 
 namespace App\Domains\Catalog\Models;
 
-use App\Domains\Catalog\Models\Department;
-use App\Domains\Catalog\Models\Product;
-
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;

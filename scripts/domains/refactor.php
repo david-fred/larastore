@@ -9,7 +9,7 @@ const SEARCH_DIRS = ['app', 'tests', 'routes', 'config', 'database', 'bootstrap'
 
 function fail(string $message): never
 {
-    fwrite(STDERR, $message . PHP_EOL);
+    fwrite(STDERR, $message.PHP_EOL);
     exit(1);
 }
 
@@ -43,7 +43,7 @@ function phpFiles(): array
 
 function pathFor(string $class): string
 {
-    return 'app/' . str_replace('\\', '/', substr($class, strlen('App\\'))) . '.php';
+    return 'app/'.str_replace('\\', '/', substr($class, strlen('App\\'))).'.php';
 }
 
 function namespaceOf(string $class): string
@@ -77,7 +77,7 @@ function addSiblingImports(): void
         $code = preg_replace('/^use .*;$/m', '', $source);
         $imports = [];
 
-        foreach (glob(dirname($file) . '/*.php') as $sibling) {
+        foreach (glob(dirname($file).'/*.php') as $sibling) {
             $name = pathinfo($sibling, PATHINFO_FILENAME);
 
             if ($name === $self || str_contains($source, "use {$namespace}\\{$name};")) {
@@ -85,7 +85,7 @@ function addSiblingImports(): void
             }
 
             // Matches `Name::`, `Name::class`, `new Name`, `extends Name`. Not `OtherName`, `\Name`, `$Name`, `->Name`
-            if (preg_match('/(?<![\w\\\\$>:])' . preg_quote($name, '/') . '\b/', $code)) {
+            if (preg_match('/(?<![\w\\\\$>:])'.preg_quote($name, '/').'\b/', $code)) {
                 $imports[] = "use {$namespace}\\{$name};";
             }
         }
@@ -93,7 +93,7 @@ function addSiblingImports(): void
         if ($imports) {
             $source = preg_replace_callback(
                 '/^namespace .*;$/m',
-                fn (array $m) => $m[0] . "\n\n" . implode("\n", $imports),
+                fn (array $m) => $m[0]."\n\n".implode("\n", $imports),
                 $source,
                 1,
             );
@@ -106,7 +106,7 @@ function addSiblingImports(): void
 function rewriteReferences(string $content, string $old, string $new): string
 {
     // The lookahead stops App\Models\Product from matching App\Models\ProductVariant
-    $pattern = '/' . preg_quote($old, '/') . '(?![\w\\\\])/';
+    $pattern = '/'.preg_quote($old, '/').'(?![\w\\\\])/';
 
     return preg_replace_callback($pattern, fn () => $new, $content);
 }
@@ -135,10 +135,10 @@ function moveClass(string $old, string $new): void
     }
 
     // git mv keeps the file's history
-    run('git mv ' . escapeshellarg($oldPath) . ' ' . escapeshellarg($newPath));
+    run('git mv '.escapeshellarg($oldPath).' '.escapeshellarg($newPath));
 
     $source = file_get_contents($newPath);
-    $source = str_replace('namespace ' . namespaceOf($old) . ';', 'namespace ' . namespaceOf($new) . ';', $source);
+    $source = str_replace('namespace '.namespaceOf($old).';', 'namespace '.namespaceOf($new).';', $source);
     file_put_contents($newPath, $source);
 
     foreach (phpFiles() as $file) {
@@ -165,11 +165,11 @@ function attachPolicy(string $model, string $policy): void
         return;
     }
 
-    $attribute = '#[\\Illuminate\\Database\\Eloquent\\Attributes\\UsePolicy(\\' . $policy . '::class)]';
+    $attribute = '#[\\Illuminate\\Database\\Eloquent\\Attributes\\UsePolicy(\\'.$policy.'::class)]';
 
     $source = preg_replace_callback(
-        '/^class ' . preg_quote(shortNameOf($model), '/') . ' extends/m',
-        fn (array $m) => $attribute . "\n" . $m[0],
+        '/^class '.preg_quote(shortNameOf($model), '/').' extends/m',
+        fn (array $m) => $attribute."\n".$m[0],
         $source,
         1,
     );

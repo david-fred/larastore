@@ -44,6 +44,6 @@ foreach ($violations as $line) {
 
 echo count($violations) === 0
     ? "No cross-domain imports.\n"
-    : count($violations) . " cross-domain import(s). Route each one through an action or an event.\n";
+    : count($violations)." cross-domain import(s). Route each one through an action or an event.\n";
 
 exit(count($violations) === 0 ? 0 : 1);

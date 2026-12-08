@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-
 use App\Domains\Orders\Actions\ConfirmCheckoutSuccess;
 use App\Domains\Orders\Actions\CreateOrderFromCart;
 use App\Domains\Orders\Actions\CreateStripeCheckout;

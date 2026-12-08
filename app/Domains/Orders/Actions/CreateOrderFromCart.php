@@ -2,8 +2,8 @@
 
 namespace App\Domains\Orders\Actions;
 
-use App\Domains\Orders\Models\Order;
 use App\Domains\Catalog\Models\ProductVariant;
+use App\Domains\Orders\Models\Order;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;

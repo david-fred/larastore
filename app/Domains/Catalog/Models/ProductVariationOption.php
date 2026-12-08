@@ -2,9 +2,6 @@
 
 namespace App\Domains\Catalog\Models;
 
-use App\Domains\Catalog\Models\ProductImage;
-use App\Domains\Catalog\Models\ProductVariationType;
-
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;

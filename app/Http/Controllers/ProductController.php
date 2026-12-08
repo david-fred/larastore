@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-
 use App\Domains\Catalog\Actions\FindActiveProductBySlug;
 use App\Domains\Catalog\Actions\ListActiveProducts;
 use App\Domains\Catalog\Models\Category;

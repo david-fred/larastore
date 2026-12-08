@@ -2,8 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Controllers\Controller;
-
 use App\Domains\Cart\Actions\AddToCart;
 use App\Domains\Cart\Actions\GetCartItems;
 use App\Domains\Cart\Actions\RemoveFromCart;

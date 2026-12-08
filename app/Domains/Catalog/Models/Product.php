@@ -2,19 +2,16 @@
 
 namespace App\Domains\Catalog\Models;
 
-use App\Domains\Catalog\Models\Category;
-use App\Domains\Catalog\Models\ProductImage;
-use App\Domains\Catalog\Models\ProductVariant;
-use App\Domains\Catalog\Models\ProductVariationType;
+use App\Domains\Catalog\Policies\ProductPolicy;
 use App\Domains\Vendors\Models\Vendor;
-
 use App\Support\Money;
+use Illuminate\Database\Eloquent\Attributes\UsePolicy;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[\Illuminate\Database\Eloquent\Attributes\UsePolicy(\App\Domains\Catalog\Policies\ProductPolicy::class)]
+#[UsePolicy(ProductPolicy::class)]
 class Product extends Model
 {
     protected $fillable = [

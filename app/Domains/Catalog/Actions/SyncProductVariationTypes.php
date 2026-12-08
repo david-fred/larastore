@@ -2,8 +2,6 @@
 
 namespace App\Domains\Catalog\Actions;
 
-use App\Domains\Catalog\Actions\SyncOptionImages;
-
 use App\Domains\Catalog\Models\Product;
 use App\Domains\Catalog\Models\ProductVariationOption;
 use App\Domains\Catalog\Models\ProductVariationType;

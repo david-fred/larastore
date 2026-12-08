@@ -2,9 +2,9 @@
 
 namespace App\Filament\Resources\Vendors;
 
+use App\Domains\Vendors\Models\Vendor;
 use App\Filament\Resources\Vendors\Pages\ListVendors;
 use App\Filament\Resources\Vendors\Tables\VendorsTable;
-use App\Domains\Vendors\Models\Vendor;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Support\Icons\Heroicon;

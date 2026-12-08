@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Domains\Orders\Models\Order;
 use App\Domains\Vendors\Models\Vendor;
-
 use Database\Factories\UserFactory;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Filament\Models\Contracts\FilamentUser;

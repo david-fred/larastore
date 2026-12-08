@@ -2,8 +2,8 @@
 
 namespace App\Domains\Vendors\Actions;
 
-use App\Models\User;
 use App\Domains\Vendors\Models\Vendor;
+use App\Models\User;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 

@@ -3,9 +3,9 @@
 namespace App\Filament\Vendor\Resources\Products\Pages;
 
 use App\Domains\Catalog\Actions\UpdateProduct;
-use App\Filament\Vendor\Resources\Products\ProductResource;
 use App\Domains\Catalog\Models\Product;
 use App\Domains\Catalog\Support\ProductFormData;
+use App\Filament\Vendor\Resources\Products\ProductResource;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;

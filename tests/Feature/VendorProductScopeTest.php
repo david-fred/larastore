@@ -2,12 +2,12 @@
 
 namespace Tests\Feature;
 
-use App\Domains\Vendors\Actions\ApproveVendor;
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Department;
 use App\Domains\Catalog\Models\Product;
-use App\Models\User;
+use App\Domains\Vendors\Actions\ApproveVendor;
 use App\Domains\Vendors\Models\Vendor;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;

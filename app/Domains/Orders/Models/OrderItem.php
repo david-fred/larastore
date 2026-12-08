@@ -2,10 +2,8 @@
 
 namespace App\Domains\Orders\Models;
 
-use App\Domains\Orders\Models\Order;
 use App\Domains\Catalog\Models\Product;
 use App\Domains\Catalog\Models\ProductVariant;
-
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
