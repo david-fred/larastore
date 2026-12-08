@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\Vendors;
+namespace App\Domains\Vendors\Actions;
 
 use App\Models\User;
 use App\Domains\Vendors\Models\Vendor;
