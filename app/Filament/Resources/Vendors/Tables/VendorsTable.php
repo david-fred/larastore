@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\Vendors\Tables;
 
 use App\Domains\Vendors\Actions\ApproveVendor;
-use App\Actions\Vendors\SuspendVendor;
+use App\Domains\Vendors\Actions\SuspendVendor;
 use App\Domains\Vendors\Models\Vendor;
 use Filament\Actions\Action;
 use Filament\Notifications\Notification;

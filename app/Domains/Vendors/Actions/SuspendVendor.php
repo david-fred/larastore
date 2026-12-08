@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Actions\Vendors;
+namespace App\Domains\Vendors\Actions;
 
 use App\Domains\Vendors\Models\Vendor;
 use Illuminate\Support\Facades\DB;
