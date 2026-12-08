@@ -3,7 +3,7 @@
 namespace App\Actions\Orders;
 
 use App\Domains\Orders\Models\Order;
-use App\Models\OrderItem;
+use App\Domains\Orders\Models\OrderItem;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\ValidationException;
 use Stripe\Exception\ApiErrorException;

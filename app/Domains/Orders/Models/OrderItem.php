@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Domains\Orders\Models;
 
 use App\Domains\Orders\Models\Order;
 use App\Domains\Catalog\Models\Product;

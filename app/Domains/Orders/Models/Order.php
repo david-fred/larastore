@@ -2,7 +2,7 @@
 
 namespace App\Domains\Orders\Models;
 
-use App\Models\OrderItem;
+use App\Domains\Orders\Models\OrderItem;
 use App\Models\Refund;
 use App\Models\User;
 
