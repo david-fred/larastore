@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Actions\Vendors\ApproveVendor;
 use App\Models\Category;
-use App\Models\Department;
+use App\Domains\Catalog\Models\Department;
 use App\Models\Product;
 use App\Models\User;
 use App\Models\Vendor;

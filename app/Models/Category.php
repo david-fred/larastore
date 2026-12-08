@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Models\Department;
+use App\Domains\Catalog\Models\Department;
 use App\Models\Product;
 
 use Illuminate\Database\Eloquent\Model;
