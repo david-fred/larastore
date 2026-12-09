@@ -26,9 +26,9 @@ class UpdateCartItem
             ]);
         }
 
-        if ($quantity > $variant['stock']) {
+        if ($quantity > $variant['available']) {
             throw ValidationException::withMessages([
-                'quantity' => "Only {$variant['stock']} of {$variant['display_name']} are in stock.",
+                'quantity' => "Only {$variant['available']} of {$variant['display_name']} are available right now.",
             ]);
         }
 
