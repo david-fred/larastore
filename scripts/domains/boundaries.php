@@ -1,6 +1,7 @@
 <?php
 
-// Lists `use App\Domains\<Other>\...` imports inside a domain. Read-only.
+// Checks cross-domain imports. Read-only.
+// Rule: a domain may use another domain's Actions and Events. It may not import another domain's Models or internals.
 // Run from the project root: php scripts/domains/boundaries.php
 
 // Accepted exceptions. Each one is a documented decision, not an oversight.
@@ -8,6 +9,9 @@ $allowed = [
     // Product::vendor() links a product to its seller for ownership checks
     'Catalog' => ['Vendors' => ['Models\Vendor']],
 ];
+
+// The parts of a domain that other domains may depend on
+$publicParts = ['Actions', 'Events'];
 
 if (! is_dir('app/Domains')) {
     echo "No app/Domains folder yet.\n";
@@ -25,7 +29,6 @@ foreach ($files as $file) {
 
     $path = str_replace('\\', '/', $file->getPathname());
 
-    // The domain this file belongs to, e.g. "Cart" for app/Domains/Cart/Actions/AddToCart.php
     if (! preg_match('#^app/Domains/([^/]+)/#', $path, $own)) {
         continue;
     }
@@ -38,15 +41,21 @@ foreach ($files as $file) {
     );
 
     foreach ($matches as $match) {
-        if ($match[1] === $own[1]) {
+        [, $otherDomain, $rest] = $match;
+
+        if ($otherDomain === $own[1]) {
             continue;
         }
 
-        if (in_array($match[2], $allowed[$own[1]][$match[1]] ?? [], true)) {
+        if (in_array(explode('\\', $rest)[0], $publicParts, true)) {
             continue;
         }
 
-        $violations[] = sprintf('%s imports %s\\%s', $path, $match[1], $match[2]);
+        if (in_array($rest, $allowed[$own[1]][$otherDomain] ?? [], true)) {
+            continue;
+        }
+
+        $violations[] = sprintf('%s imports %s\\%s', $path, $otherDomain, $rest);
     }
 }
 
@@ -56,6 +65,6 @@ foreach ($violations as $line) {
 
 echo count($violations) === 0
     ? "No cross-domain imports.\n"
-    : count($violations)." cross-domain import(s). Route each one through an action or an event.\n";
+    : count($violations).' cross-domain import(s). Route each one through an action or an event.'."\n";
 
 exit(count($violations) === 0 ? 0 : 1);
