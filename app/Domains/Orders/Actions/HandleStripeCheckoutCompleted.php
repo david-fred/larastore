@@ -3,6 +3,7 @@
 namespace App\Domains\Orders\Actions;
 
 use App\Domains\Inventory\Actions\AdjustStock;
+use App\Domains\Inventory\Actions\FulfilReservations;
 use App\Domains\Inventory\Enums\StockReason;
 use App\Domains\Orders\Mail\OrderConfirmation;
 use App\Domains\Orders\Models\Order;
@@ -40,6 +41,8 @@ class HandleStripeCheckoutCompleted
                 return null;
             }
 
+            $paidAfterExpiry = $order->status === 'expired';
+
             $order->update([
                 'status' => 'paid',
                 'paid_at' => now(),
@@ -59,6 +62,13 @@ class HandleStripeCheckoutCompleted
                     reference: $order->reference,
                     allowNegative: true,
                 );
+            }
+
+            app(FulfilReservations::class)->handle($order->id);
+
+            if ($paidAfterExpiry) {
+                // The hold had lapsed and the stock may have been sold to someone else. Someone must review it.
+                Log::critical('Order paid after its reservation expired', ['order' => $order->reference]);
             }
 
             return $order;
