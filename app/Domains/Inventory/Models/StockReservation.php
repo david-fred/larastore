@@ -8,7 +8,9 @@ use Illuminate\Database\Eloquent\Model;
 class StockReservation extends Model
 {
     public const STATUS_ACTIVE = 'active';
+
     public const STATUS_FULFILLED = 'fulfilled';
+
     public const STATUS_RELEASED = 'released';
 
     protected $fillable = [

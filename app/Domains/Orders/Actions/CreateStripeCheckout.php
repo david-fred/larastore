@@ -2,6 +2,7 @@
 
 namespace App\Domains\Orders\Actions;
 
+use App\Domains\Inventory\Actions\ReleaseReservations;
 use App\Domains\Orders\Models\Order;
 use App\Domains\Orders\Models\OrderItem;
 use Illuminate\Support\Facades\Log;
@@ -51,7 +52,7 @@ class CreateStripeCheckout
             Log::error('Stripe checkout session failed', ['message' => $e->getMessage()]);
 
             $order->update(['status' => 'failed']);
-            app(\App\Domains\Inventory\Actions\ReleaseReservations::class)->handle($order->id);
+            app(ReleaseReservations::class)->handle($order->id);
 
             throw ValidationException::withMessages([
                 'cart' => 'Payment could not be started. Please try again.',
