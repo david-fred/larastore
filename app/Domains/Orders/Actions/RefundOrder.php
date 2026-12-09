@@ -2,6 +2,8 @@
 
 namespace App\Domains\Orders\Actions;
 
+use App\Domains\Inventory\Actions\AdjustStock;
+use App\Domains\Inventory\Enums\StockReason;
 use App\Domains\Orders\Models\Order;
 use App\Domains\Orders\Models\Refund;
 use App\Models\User;
@@ -14,7 +16,7 @@ use Stripe\StripeClient;
 
 class RefundOrder
 {
-    public function handle(Order $order, int $amountCents, string $reason, User $admin): Refund
+    public function handle(Order $order, int $amountCents, string $reason, User $admin, bool $restock = false): Refund
     {
         // Step 1: reserve the amount in the database
         $refund = DB::transaction(function () use ($order, $amountCents, $reason, $admin) {
@@ -65,8 +67,8 @@ class RefundOrder
             ]);
         }
 
-        // Step 3: record the result and set the order status from the remaining balance
-        DB::transaction(function () use ($order, $refund, $stripeRefund) {
+        // Step 3: record the result, set the order status, and restock if asked
+        DB::transaction(function () use ($order, $refund, $stripeRefund, $restock, $admin) {
             $refund->update([
                 'status' => 'succeeded',
                 'stripe_refund_id' => $stripeRefund->id,
@@ -77,6 +79,24 @@ class RefundOrder
             $order->update([
                 'status' => $order->refundableCents() <= 0 ? 'refunded' : 'partially_refunded',
             ]);
+
+            // Items return to stock only for a full refund, and only when the admin chose it
+            if ($restock && $order->status === 'refunded') {
+                foreach ($order->items as $item) {
+                    if (! $item->product_variant_id) {
+                        continue;
+                    }
+
+                    app(AdjustStock::class)->handle(
+                        $item->product_variant_id,
+                        $item->quantity,
+                        StockReason::Refund,
+                        reference: $order->reference,
+                        note: "Refund #{$refund->id}",
+                        user: $admin,
+                    );
+                }
+            }
         });
 
         return $refund->fresh();
