@@ -3,6 +3,8 @@
 namespace App\Domains\Catalog\Actions;
 
 use App\Domains\Catalog\Models\Product;
+use App\Domains\Inventory\Actions\AdjustStock;
+use App\Domains\Inventory\Enums\StockReason;
 
 class GenerateProductVariants
 {
@@ -43,13 +45,23 @@ class GenerateProductVariants
                 continue;
             }
 
+            // New variants start at zero. Stock is recorded through the ledger, never written directly.
             $variant = $product->variants()->create([
                 'price_cents' => $product->price_cents,
-                // A product with no variation types gets one default variant that uses its stock
-                'quantity' => $optionIds === [] ? $product->quantity : 0,
+                'quantity' => 0,
             ]);
 
             $variant->options()->attach($optionIds);
+
+            // A product with no variation types starts with its stock, recorded as an opening movement
+            if ($optionIds === [] && $product->quantity > 0) {
+                app(AdjustStock::class)->handle(
+                    $variant->id,
+                    $product->quantity,
+                    StockReason::Opening,
+                    note: 'Initial stock',
+                );
+            }
         }
     }
 
