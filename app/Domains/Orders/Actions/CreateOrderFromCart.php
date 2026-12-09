@@ -3,6 +3,7 @@
 namespace App\Domains\Orders\Actions;
 
 use App\Domains\Catalog\Actions\LoadVariantSnapshots;
+use App\Domains\Inventory\Actions\ReserveStock;
 use App\Domains\Orders\Models\Order;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
@@ -22,7 +23,7 @@ class CreateOrderFromCart
         }
 
         return DB::transaction(function () use ($user, $cart) {
-            // Locked snapshots: stock can't change between this check and the order being saved
+            // Locked snapshots: nobody can reserve the same stock between this check and the reservation below
             $variants = app(LoadVariantSnapshots::class)->handle(array_keys($cart), lockForUpdate: true);
 
             $order = Order::create([
@@ -32,13 +33,14 @@ class CreateOrderFromCart
             ]);
 
             $totalCents = 0;
+            $reservations = [];
 
             foreach ($variants as $variant) {
                 $quantity = $cart[$variant['id']];
 
-                if ($quantity > $variant['stock']) {
+                if ($quantity > $variant['available']) {
                     throw ValidationException::withMessages([
-                        'cart' => "Only {$variant['stock']} of {$variant['display_name']} in stock.",
+                        'cart' => "Only {$variant['available']} of {$variant['display_name']} available right now.",
                     ]);
                 }
 
@@ -52,6 +54,7 @@ class CreateOrderFromCart
                     'quantity' => $quantity,
                 ]);
 
+                $reservations[$variant['id']] = $quantity;
                 $totalCents += $variant['price_cents'] * $quantity;
             }
 
@@ -62,6 +65,9 @@ class CreateOrderFromCart
             }
 
             $order->update(['total_cents' => $totalCents]);
+
+            // Held until payment, or until the checkout expires
+            app(ReserveStock::class)->handle($order->id, $reservations);
 
             return $order->load('items');
         });
