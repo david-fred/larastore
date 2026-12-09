@@ -24,12 +24,13 @@ class AdjustStock
         bool $allowNegative = false,
     ): ?StockMovement {
         return DB::transaction(function () use ($variantId, $change, $reason, $reference, $note, $user, $clamp, $allowNegative) {
-            // Lock first, so the balance we read is the balance we change
-            $current = DB::table('product_variants')->whereKey($variantId)->lockForUpdate()->value('quantity');
+            // Lock first, so the balance we read is the balance we change.
+            // Query builder has no whereKey(), so the primary key is named explicitly.
+            $current = DB::table('product_variants')->where('id', $variantId)->lockForUpdate()->value('quantity');
 
             if ($current === null) {
                 throw ValidationException::withMessages([
-                    'quantity' => 'This variant no longer exists.',
+                    'quantity' => "Variant #{$variantId} no longer exists.",
                 ]);
             }
 
@@ -61,7 +62,7 @@ class AdjustStock
                 ]);
             }
 
-            DB::table('product_variants')->whereKey($variantId)->update(['quantity' => $after]);
+            DB::table('product_variants')->where('id', $variantId)->update(['quantity' => $after]);
 
             $name = app(DescribeVariants::class)->handle([$variantId])->get($variantId, "Variant #{$variantId}");
 
