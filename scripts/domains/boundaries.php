@@ -11,7 +11,7 @@ $allowed = [
 ];
 
 // The parts of a domain that other domains may depend on
-$publicParts = ['Actions', 'Events'];
+$publicParts = ['Actions', 'Events', 'Enums'];
 
 if (! is_dir('app/Domains')) {
     echo "No app/Domains folder yet.\n";
