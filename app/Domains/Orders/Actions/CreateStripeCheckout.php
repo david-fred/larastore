@@ -45,11 +45,13 @@ class CreateStripeCheckout
                 ],
                 'success_url' => route('checkout.success').'?session_id={CHECKOUT_SESSION_ID}',
                 'cancel_url' => route('cart.index'),
+                'expires_at' => now()->addMinutes(config('store.reservation_minutes') + 5)->timestamp,
             ]);
         } catch (ApiErrorException $e) {
             Log::error('Stripe checkout session failed', ['message' => $e->getMessage()]);
 
             $order->update(['status' => 'failed']);
+            app(\App\Domains\Inventory\Actions\ReleaseReservations::class)->handle($order->id);
 
             throw ValidationException::withMessages([
                 'cart' => 'Payment could not be started. Please try again.',
