@@ -2,6 +2,7 @@
 
 namespace App\Domains\Catalog\Models;
 
+use App\Domains\Inventory\Actions\GetAvailableStock;
 use App\Support\Money;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -81,5 +82,11 @@ class ProductVariant extends Model
         $general = $images->first(fn ($image) => $image->product_variation_option_id === null);
 
         return ($tagged ?? $general)?->url();
+    }
+
+    // What a shopper can still buy: on-hand minus unexpired reservations
+    public function availableQuantity(): int
+    {
+        return (int) (app(GetAvailableStock::class)->handle([$this->id])[$this->id] ?? 0);
     }
 }
