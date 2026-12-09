@@ -27,7 +27,7 @@ class GetCartItems
             'label' => $variant['label'],
             'price' => Money::toDecimal($variant['price_cents']),
             'quantity' => $cart[$variant['id']],
-            'stock' => $variant['stock'],
+            'stock' => $variant['available'],
             'image' => $variant['image_url'],
             'line_total' => Money::toDecimal($variant['price_cents'] * $cart[$variant['id']]),
         ])->values();
