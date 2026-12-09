@@ -38,6 +38,16 @@ class OrderItem extends Model
         );
     }
 
+    // "iphone 16 (Black / 128GB)", for emails and receipts. Collapses stray spaces from the title.
+    public function getDisplayNameAttribute(): string
+    {
+        $name = trim(preg_replace('/\s+/', ' ', $this->title));
+
+        return $this->variant_label && $this->variant_label !== 'Default'
+            ? "{$name} ({$this->variant_label})"
+            : $name;
+    }
+
     public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);
