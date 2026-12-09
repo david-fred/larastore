@@ -19,7 +19,7 @@ class SetStock
         ?User $user = null,
     ): ?StockMovement {
         return DB::transaction(function () use ($variantId, $target, $reason, $reference, $note, $user) {
-            $current = (int) DB::table('product_variants')->whereKey($variantId)->lockForUpdate()->value('quantity');
+            $current = (int) DB::table('product_variants')->where('id', $variantId)->lockForUpdate()->value('quantity');
 
             return app(AdjustStock::class)->handle(
                 $variantId,
