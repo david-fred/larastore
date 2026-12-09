@@ -10,6 +10,7 @@ use App\Support\Money;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\ViewRecord;
 use Illuminate\Validation\ValidationException;
@@ -62,6 +63,10 @@ class ViewOrder extends ViewRecord
                         ->label('Reason (internal)')
                         ->required()
                         ->maxLength(500),
+
+                    Toggle::make('restock')
+                        ->label('Return items to stock (applies when this refund makes the order fully refunded)')
+                        ->default(false),
                 ])
                 ->requiresConfirmation()
                 ->action(function (Order $record, array $data) {
@@ -71,6 +76,7 @@ class ViewOrder extends ViewRecord
                             Money::toCents($data['amount']),
                             $data['reason'],
                             auth()->user(),
+                            (bool) ($data['restock'] ?? false),
                         );
 
                         Notification::make()
