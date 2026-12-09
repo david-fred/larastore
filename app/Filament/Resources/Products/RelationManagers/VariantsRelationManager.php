@@ -3,6 +3,9 @@
 namespace App\Filament\Resources\Products\RelationManagers;
 
 use App\Domains\Catalog\Actions\BulkUpdateVariants;
+use App\Domains\Catalog\Models\ProductVariant;
+use App\Domains\Inventory\Actions\SetStock;
+use App\Domains\Inventory\Enums\StockReason;
 use App\Support\Money;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
@@ -15,6 +18,7 @@ use Filament\Schemas\Schema;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\DB;
 
 class VariantsRelationManager extends RelationManager
 {
@@ -25,10 +29,12 @@ class VariantsRelationManager extends RelationManager
     public function form(Schema $schema): Schema
     {
         return $schema->components([
-            TextColumn::make('price_cents')
+            TextInput::make('price')
                 ->label('Price')
-                ->money('USD', divideBy: 100)
-                ->sortable(),
+                ->required()
+                ->numeric()
+                ->minValue(0)
+                ->prefix('$'),
 
             TextInput::make('quantity')
                 ->label('Stock')
@@ -50,8 +56,9 @@ class VariantsRelationManager extends RelationManager
                 TextColumn::make('label')
                     ->label('Variant'),
 
-                TextColumn::make('price')
-                    ->money('USD')
+                TextColumn::make('price_cents')
+                    ->label('Price')
+                    ->money('USD', divideBy: 100)
                     ->sortable(),
 
                 TextColumn::make('quantity')
@@ -62,7 +69,25 @@ class VariantsRelationManager extends RelationManager
                     ->label('SKU'),
             ])
             ->recordActions([
-                EditAction::make(),
+                EditAction::make()
+                    ->using(function (ProductVariant $record, array $data) {
+                        return DB::transaction(function () use ($record, $data) {
+                            $record->update([
+                                'price_cents' => Money::toCents($data['price']),
+                                'sku' => $data['sku'] ?? null,
+                            ]);
+
+                            // Stock is never written directly. A manual change is recorded in the ledger.
+                            app(SetStock::class)->handle(
+                                $record->id,
+                                (int) $data['quantity'],
+                                StockReason::ManualAdjustment,
+                                user: auth()->user(),
+                            );
+
+                            return $record->refresh();
+                        });
+                    }),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([
@@ -98,6 +123,7 @@ class VariantsRelationManager extends RelationManager
                                 $priceCents,
                                 $data['stock_mode'] ?? 'set',
                                 $stock,
+                                auth()->user(),
                             );
 
                             Notification::make()
