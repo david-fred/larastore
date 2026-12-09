@@ -2,33 +2,49 @@
 
 namespace App\Domains\Catalog\Actions;
 
+use App\Domains\Inventory\Actions\AdjustStock;
+use App\Domains\Inventory\Actions\SetStock;
+use App\Domains\Inventory\Enums\StockReason;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 
 class BulkUpdateVariants
 {
-    public function handle(Collection $variants, ?int $priceCents, ?string $stockMode, ?int $stock): int
+    public function handle(Collection $variants, ?int $priceCents, ?string $stockMode, ?int $stock, ?User $user = null): int
     {
-        return DB::transaction(function () use ($variants, $priceCents, $stockMode, $stock) {
+        return DB::transaction(function () use ($variants, $priceCents, $stockMode, $stock, $user) {
             $updated = 0;
 
             foreach ($variants as $variant) {
-                $attributes = [];
+                $changed = false;
 
                 if ($priceCents !== null) {
-                    $attributes['price_cents'] = $priceCents;
+                    $variant->update(['price_cents' => $priceCents]);
+                    $changed = true;
                 }
 
                 if ($stock !== null && $stockMode === 'set') {
-                    $attributes['quantity'] = max(0, $stock);
+                    if (app(SetStock::class)->handle($variant->id, $stock, StockReason::BulkEdit, user: $user) !== null) {
+                        $changed = true;
+                    }
                 }
 
                 if ($stock !== null && $stockMode === 'add') {
-                    $attributes['quantity'] = max(0, $variant->quantity + $stock);
+                    $movement = app(AdjustStock::class)->handle(
+                        $variant->id,
+                        $stock,
+                        StockReason::BulkEdit,
+                        user: $user,
+                        clamp: true,
+                    );
+
+                    if ($movement !== null) {
+                        $changed = true;
+                    }
                 }
 
-                if ($attributes) {
-                    $variant->update($attributes);
+                if ($changed) {
                     $updated++;
                 }
             }
