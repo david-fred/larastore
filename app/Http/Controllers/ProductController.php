@@ -56,7 +56,7 @@ class ProductController extends Controller
                     'id' => $variant->id,
                     'label' => $variant->label,
                     'price' => $variant->price,
-                    'quantity' => $variant->quantity,
+                    'quantity' => $variant->availableQuantity(),
                     'option_ids' => $variant->options->pluck('id')->all(),
                 ])->values(),
             ],
