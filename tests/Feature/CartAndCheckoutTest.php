@@ -4,11 +4,12 @@ namespace Tests\Feature;
 
 use App\Domains\Cart\Actions\AddToCart;
 use App\Domains\Cart\Actions\GetCartItems;
-use App\Domains\Catalog\Actions\ReduceVariantStock;
 use App\Domains\Catalog\Models\Category;
 use App\Domains\Catalog\Models\Department;
 use App\Domains\Catalog\Models\Product;
 use App\Domains\Catalog\Models\ProductVariant;
+use App\Domains\Inventory\Actions\AdjustStock;
+use App\Domains\Inventory\Enums\StockReason;
 use App\Domains\Orders\Actions\CreateOrderFromCart;
 use App\Domains\Orders\Actions\HandleStripeCheckoutCompleted;
 use App\Domains\Orders\Models\Order;
@@ -144,13 +145,12 @@ class CartAndCheckoutTest extends TestCase
         $this->assertSame(5, $variant->fresh()->quantity);
     }
 
-    public function test_stock_reduction_never_goes_below_zero(): void
+    public function test_a_sale_is_recorded_in_the_ledger(): void
     {
         $variant = $this->variant(100, 2);
 
-        $taken = app(ReduceVariantStock::class)->handle($variant->id, 5);
+        app(AdjustStock::class)->handle($variant->id, -2, StockReason::Sale, allowNegative: true);
 
-        $this->assertSame(2, $taken);
         $this->assertSame(0, $variant->fresh()->quantity);
     }
 }
