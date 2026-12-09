@@ -2,7 +2,8 @@
 
 namespace App\Domains\Orders\Actions;
 
-use App\Domains\Catalog\Actions\ReduceVariantStock;
+use App\Domains\Inventory\Actions\AdjustStock;
+use App\Domains\Inventory\Enums\StockReason;
 use App\Domains\Orders\Mail\OrderConfirmation;
 use App\Domains\Orders\Models\Order;
 use Illuminate\Support\Facades\DB;
@@ -50,7 +51,14 @@ class HandleStripeCheckoutCompleted
                     continue;
                 }
 
-                app(ReduceVariantStock::class)->handle($item->product_variant_id, $item->quantity);
+                // Stripe has already taken payment, so a shortfall is recorded and flagged, not refused
+                app(AdjustStock::class)->handle(
+                    $item->product_variant_id,
+                    -$item->quantity,
+                    StockReason::Sale,
+                    reference: $order->reference,
+                    allowNegative: true,
+                );
             }
 
             return $order;
