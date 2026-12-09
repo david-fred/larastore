@@ -12,7 +12,7 @@ Tab 3: queue worker (sends order emails)
     php artisan queue:work
 
 Tab 4: Stripe webhook listener (test mode, no --live)
-    stripe listen --forward-to localhost:8000/stripe/webhook --events checkout.session.completed
+    stripe listen --forward-to localhost:8000/stripe/webhook --events checkout.session.completed,charge.refunded
 
 Open http://localhost:8000
 
