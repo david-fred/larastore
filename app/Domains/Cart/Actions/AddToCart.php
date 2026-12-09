@@ -20,9 +20,9 @@ class AddToCart
         $cart = session('cart', []);
         $newQuantity = ($cart[$variantId] ?? 0) + $quantity;
 
-        if ($newQuantity > $variant['stock']) {
+        if ($newQuantity > $variant['available']) {
             throw ValidationException::withMessages([
-                'quantity' => "Only {$variant['stock']} of {$variant['display_name']} are in stock.",
+                'quantity' => "Only {$variant['available']} of {$variant['display_name']} are available right now.",
             ]);
         }
 
