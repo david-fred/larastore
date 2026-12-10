@@ -28,7 +28,7 @@ class StripeWebhookController extends Controller
                 $request->header('Stripe-Signature', ''),
                 config('services.stripe.webhook_secret'),
             );
-        } catch (\UnexpectedValueException | SignatureVerificationException) {
+        } catch (\UnexpectedValueException|SignatureVerificationException) {
             // Not from Stripe, or the payload was altered
             return response('Invalid signature', 400);
         }
