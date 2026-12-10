@@ -9,7 +9,12 @@ class SyncProductImages
 {
     public function handle(Product $product, array $gallery): void
     {
-        $paths = collect($gallery)->pluck('path')->filter()->values();
+        // Every new photo is re-encoded as WebP before it is stored
+        $paths = collect($gallery)
+            ->pluck('path')
+            ->filter()
+            ->map(fn (string $path) => app(ConvertImageToWebp::class)->handle($path))
+            ->values();
 
         // Remove general photos that were deleted from the list
         $product->images()
