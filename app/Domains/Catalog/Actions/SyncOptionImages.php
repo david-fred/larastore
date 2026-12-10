@@ -9,7 +9,11 @@ class SyncOptionImages
 {
     public function handle(ProductVariationOption $option, array $paths): void
     {
-        $paths = collect($paths)->filter()->values();
+        // Every new photo is re-encoded as WebP before it is stored
+        $paths = collect($paths)
+            ->filter()
+            ->map(fn (string $path) => app(ConvertImageToWebp::class)->handle($path))
+            ->values();
 
         $option->loadMissing('type');
 
