@@ -1,0 +1,481 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domains/Catalog/Actions/BulkUpdateVariants.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Catalog\\Models\\Product\:\:\$price_cents\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Actions/GenerateProductVariants.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Actions/GenerateProductVariants.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$options\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domains/Catalog/Actions/GenerateProductVariants.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:options\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domains/Catalog/Actions/GenerateProductVariants.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Catalog\\Models\\ProductVariant\:\:\$price_cents\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Actions/LoadVariantSnapshots.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Actions/LoadVariantSnapshots.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Actions/LoadVariantSnapshots.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domains\\Catalog\\Models\\ProductVariant\>\:\:mapWithKeys\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domains/Catalog/Actions/LoadVariantSnapshots.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$path\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Actions/SyncOptionImages.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Actions/SyncOptionImages.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$path\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Actions/SyncProductImages.php
+
+		-
+			message: '#^Method App\\Domains\\Catalog\\Actions\\SyncProductVariationTypes\:\:saveOption\(\) should return App\\Domains\\Catalog\\Models\\ProductVariationOption but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Domains/Catalog/Actions/SyncProductVariationTypes.php
+
+		-
+			message: '#^Method App\\Domains\\Catalog\\Actions\\SyncProductVariationTypes\:\:saveType\(\) should return App\\Domains\\Catalog\\Models\\ProductVariationType but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 2
+			path: app/Domains/Catalog/Actions/SyncProductVariationTypes.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Catalog\\Models\\Product\:\:\$price_cents\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Models/Product.php
+
+		-
+			message: '#^Property ''price'' is not a computed property, remove from \$appends\.$#'
+			identifier: rules.modelAppends
+			count: 1
+			path: app/Domains/Catalog/Models/Product.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Catalog\\Models\\ProductVariant\:\:\$price_cents\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Models/ProductVariant.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$images\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Models/ProductVariant.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domains/Catalog/Models/ProductVariant.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$type\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Models/ProductVariant.php
+
+		-
+			message: '#^Property ''price'' is not a computed property, remove from \$appends\.$#'
+			identifier: rules.modelAppends
+			count: 1
+			path: app/Domains/Catalog/Models/ProductVariant.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Policies/ProductPolicy.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:isApproved\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domains/Catalog/Policies/ProductPolicy.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Catalog\\Models\\Product\:\:\$price\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Support/ProductFormData.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Support/ProductFormData.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Support/ProductFormData.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$options\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Support/ProductFormData.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$path\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Support/ProductFormData.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 2
+			path: app/Domains/Catalog/Support/ProductFormData.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Orders\\Models\\OrderItem\:\:\$price_cents\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Orders/Actions/CreateStripeCheckout.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$email\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Orders/Actions/CreateStripeCheckout.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Domains/Orders/Actions/CreateStripeCheckout.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) expects callable\(Illuminate\\Database\\Eloquent\\Model, int\)\: array\{quantity\: int\<0, max\>, price_data\: array\{currency\: ''usd'', unit_amount\: mixed, product_data\: array\{name\: string\}\}\}, Closure\(App\\Domains\\Orders\\Models\\OrderItem\)\: array\{quantity\: int\<0, max\>, price_data\: array\{currency\: ''usd'', unit_amount\: mixed, product_data\: array\{name\: string\}\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domains/Orders/Actions/CreateStripeCheckout.php
+
+		-
+			message: '#^Parameter \#1 \$params of method Stripe\\Service\\Checkout\\SessionService\:\:create\(\) expects array\{adaptive_pricing\?\: array\{enabled\?\: bool\}, after_expiration\?\: array\{recovery\?\: array\{allow_promotion_codes\?\: bool, enabled\: bool\}\}, allow_promotion_codes\?\: bool, allowed_payment_method_types\?\: array\<string\>, automatic_tax\?\: array\{enabled\: bool, liability\?\: array\{account\?\: string, type\: string\}\}, billing_address_collection\?\: string, branding_settings\?\: array\{background_color\?\: string\|null, border_style\?\: string\|null, button_color\?\: string\|null, display_name\?\: string, font_family\?\: string\|null, icon\?\: array\{file\?\: string, type\: string, url\?\: string\}, logo\?\: array\{file\?\: string, type\: string, url\?\: string\}\}, cancel_url\?\: string, \.\.\.\}\|null, array\{mode\: ''payment'', customer_email\: mixed, line_items\: array\<int, array\{quantity\: int, price_data\: array\{currency\: string, unit_amount\: mixed, product_data\: array\{name\: string\}\}\}\>, metadata\: array\{order_id\: int\<0, max\>\}, success_url\: non\-falsy\-string, cancel_url\: string, expires_at\: float\|int\|string\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Domains/Orders/Actions/CreateStripeCheckout.php
+
+		-
+			message: '#^Method App\\Domains\\Orders\\Actions\\FindCustomerOrder\:\:handle\(\) should return App\\Domains\\Orders\\Models\\Order but returns Illuminate\\Database\\Eloquent\\Model\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domains/Orders/Actions/FindCustomerOrder.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Orders\\Models\\Order\:\:\$total_cents\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domains/Orders/Actions/HandleStripeCheckoutCompleted.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product_variant_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Orders/Actions/HandleStripeCheckoutCompleted.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$quantity\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Orders/Actions/HandleStripeCheckoutCompleted.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$amount_cents\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Orders/Actions/RefundOrder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 4
+			path: app/Domains/Orders/Actions/RefundOrder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product_variant_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Orders/Actions/RefundOrder.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$quantity\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Orders/Actions/RefundOrder.php
+
+		-
+			message: '#^Method App\\Domains\\Orders\\Actions\\RefundOrder\:\:handle\(\) should return App\\Domains\\Orders\\Models\\Refund but returns Illuminate\\Database\\Eloquent\\Model\|null\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Domains/Orders/Actions/RefundOrder.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Orders\\Models\\Order\:\:\$total_cents\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Domains/Orders/Models/Order.php
+
+		-
+			message: '#^Property ''total'' is not a computed property, remove from \$appends\.$#'
+			identifier: rules.modelAppends
+			count: 1
+			path: app/Domains/Orders/Models/Order.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Orders\\Models\\OrderItem\:\:\$price_cents\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Orders/Models/OrderItem.php
+
+		-
+			message: '#^Property ''price'' is not a computed property, remove from \$appends\.$#'
+			identifier: rules.modelAppends
+			count: 1
+			path: app/Domains/Orders/Models/OrderItem.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Orders\\Models\\Refund\:\:\$amount_cents\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Orders/Models/Refund.php
+
+		-
+			message: '#^Property ''amount'' is not a computed property, remove from \$appends\.$#'
+			identifier: rules.modelAppends
+			count: 1
+			path: app/Domains/Orders/Models/Refund.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:assignRole\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domains/Vendors/Actions/ApproveVendor.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:removeRole\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Domains/Vendors/Actions/SuspendVendor.php
+
+		-
+			message: '#^Parameter \#1 \$product of static method App\\Domains\\Catalog\\Support\\ProductFormData\:\:fill\(\) expects App\\Domains\\Catalog\\Models\\Product, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Resources/Products/Pages/EditProduct.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Vendor/Resources/Products/Pages/CreateProduct.php
+
+		-
+			message: '#^Parameter \#1 \$product of static method App\\Domains\\Catalog\\Support\\ProductFormData\:\:fill\(\) expects App\\Domains\\Catalog\\Models\\Product, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Filament/Vendor/Resources/Products/Pages/EditProduct.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Filament/Vendor/Resources/Products/ProductResource.php
+
+		-
+			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
+			identifier: nullsafe.neverNull
+			count: 1
+			path: app/Filament/Vendor/Resources/Products/ProductResource.php
+
+		-
+			message: '#^Parameter \#1 \$user of class Illuminate\\Auth\\Events\\Verified constructor expects Illuminate\\Contracts\\Auth\\MustVerifyEmail, App\\Models\\User\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Http/Controllers/Auth/VerifyEmailController.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Orders\\Models\\Order\:\:\$total\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/CheckoutController.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Orders\\Models\\Order\:\:\$total\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$price\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$price_cents\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$quantity\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$variant_label\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Pagination\\AbstractPaginator\<\(int\|string\),mixed\>\:\:through\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/OrderController.php
+
+		-
+			message: '#^Access to an undefined property App\\Domains\\Catalog\\Models\\Product\:\:\$price\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$label\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$name\.$#'
+			identifier: property.notFound
+			count: 3
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$options\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$price\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$product_variation_option_id\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$slug\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:availableQuantity\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:url\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,Illuminate\\Database\\Eloquent\\Model\>\:\:map\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 3
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Pagination\\AbstractPaginator\<\(int\|string\),mixed\>\:\:through\(\) contains unresolvable type\.$#'
+			identifier: argument.unresolvableType
+			count: 1
+			path: app/Http/Controllers/ProductController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/VendorApplicationController.php
+
+		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$store_name\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Http/Controllers/VendorApplicationController.php
