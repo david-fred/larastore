@@ -51,6 +51,7 @@ class User extends Authenticatable implements FilamentUser
         return $this->hasMany(Order::class);
     }
 
+    /** @return \Illuminate\Database\Eloquent\Relations\HasOne<\App\Domains\Vendors\Models\Vendor, $this> */
     public function vendor(): HasOne
     {
         return $this->hasOne(Vendor::class);
