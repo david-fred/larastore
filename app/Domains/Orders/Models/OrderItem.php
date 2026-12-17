@@ -14,6 +14,7 @@ class OrderItem extends Model
         'order_id',
         'product_id',
         'product_variant_id',
+        'vendor_id',
         'title',
         'variant_label',
         'price_cents',
