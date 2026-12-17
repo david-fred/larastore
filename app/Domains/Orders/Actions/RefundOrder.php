@@ -6,6 +6,7 @@ use App\Domains\Inventory\Actions\AdjustStock;
 use App\Domains\Inventory\Enums\StockReason;
 use App\Domains\Orders\Models\Order;
 use App\Domains\Orders\Models\Refund;
+use App\Domains\Payments\Actions\ReverseVendorPayouts;
 use App\Models\User;
 use App\Support\Money;
 use Illuminate\Support\Facades\DB;
@@ -98,6 +99,9 @@ class RefundOrder
                 }
             }
         });
+
+        // Sellers' shares are taken back in step with the refund. A failure there never undoes the refund itself.
+        app(ReverseVendorPayouts::class)->handle($order->id, $order->total_cents, $order->refundedCents());
 
         return $refund->fresh();
     }
