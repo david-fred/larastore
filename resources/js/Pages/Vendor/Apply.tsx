@@ -119,7 +119,7 @@ export default function Apply({
                                 )}
                             </div>
 
-                            {form.errors.vendor && <p className="text-sm text-error">{form.errors.vendor}</p>}
+                            {(form.errors as Record<string, string | undefined>).vendor && <p className="text-sm text-error">{(form.errors as Record<string, string | undefined>).vendor}</p>}
 
                             <button type="submit" className="btn btn-primary" disabled={form.processing}>
                                 Submit application
