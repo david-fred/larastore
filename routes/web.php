@@ -65,3 +65,8 @@ Route::post('/stripe/webhook', [StripeWebhookController::class, 'handle'])->name
 // Route::middleware(['auth', 'role:admin'])->get('/admin-check', fn () => 'Welcome, admin');
 
 require __DIR__.'/auth.php';
+
+Route::middleware('auth')->group(function () {
+    Route::get('/sell/payouts/start', [VendorApplicationController::class, 'startPayouts'])->name('vendor.payouts.start');
+    Route::get('/sell/payouts/return', [VendorApplicationController::class, 'returnFromStripe'])->name('vendor.payouts.return');
+});
