@@ -32,6 +32,7 @@ class LoadVariantSnapshots
             $variant->id => [
                 'id' => $variant->id,
                 'product_id' => $variant->product_id,
+                'vendor_id' => $variant->product->vendor_id,
                 'product_slug' => $variant->product->slug,
                 'title' => $variant->product->title,
                 'label' => $variant->label,
