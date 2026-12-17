@@ -6,6 +6,7 @@ use App\Domains\Orders\Actions\HandleStripeCheckoutCompleted;
 use App\Domains\Orders\Actions\RecordStripeRefunds;
 use App\Domains\Payments\Actions\ClaimStripeEvent;
 use App\Domains\Payments\Actions\SettleStripeEvent;
+use App\Domains\Payments\Actions\SyncConnectedAccount;
 use App\Domains\Payments\Enums\ClaimResult;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -21,6 +22,7 @@ class StripeWebhookController extends Controller
         SettleStripeEvent $settle,
         HandleStripeCheckoutCompleted $handleCompleted,
         RecordStripeRefunds $recordRefunds,
+        SyncConnectedAccount $syncAccount,
     ): Response {
         try {
             $event = Webhook::constructEvent(
@@ -28,7 +30,7 @@ class StripeWebhookController extends Controller
                 $request->header('Stripe-Signature', ''),
                 config('services.stripe.webhook_secret'),
             );
-        } catch (\UnexpectedValueException|SignatureVerificationException) {
+        } catch (\UnexpectedValueException | SignatureVerificationException) {
             // Not from Stripe, or the payload was altered
             return response('Invalid signature', 400);
         }
@@ -48,6 +50,11 @@ class StripeWebhookController extends Controller
         $handler = match ($event->type) {
             'checkout.session.completed' => fn () => $handleCompleted->handle($event->data->object->toArray()),
             'charge.refunded' => fn () => $recordRefunds->handle($event->data->object->toArray()),
+            'account.updated' => fn () => $syncAccount->handle(
+                (string) $event->data->object->id,
+                (bool) $event->data->object->payouts_enabled,
+                (bool) $event->data->object->details_submitted,
+            ),
             default => null,
         };
 
