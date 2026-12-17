@@ -3,6 +3,7 @@
 namespace App\Domains\Orders\Actions;
 
 use App\Domains\Orders\Models\Order;
+use App\Domains\Payments\Actions\ReleaseVendorPayouts;
 use Illuminate\Validation\ValidationException;
 
 class MarkOrderShipped
@@ -16,6 +17,9 @@ class MarkOrderShipped
         }
 
         $order->update(['shipped_at' => now()]);
+
+        // Sellers are paid once the goods are on their way, so the money never moves ahead of delivery
+        app(ReleaseVendorPayouts::class)->handle($order->id);
 
         return $order;
     }
