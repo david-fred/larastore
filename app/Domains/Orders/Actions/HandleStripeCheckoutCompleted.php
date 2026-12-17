@@ -7,6 +7,7 @@ use App\Domains\Inventory\Actions\FulfilReservations;
 use App\Domains\Inventory\Enums\StockReason;
 use App\Domains\Orders\Mail\OrderConfirmation;
 use App\Domains\Orders\Models\Order;
+use App\Domains\Payments\Actions\CreateVendorPayouts;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -70,6 +71,20 @@ class HandleStripeCheckoutCompleted
                 // The hold had lapsed and the stock may have been sold to someone else. Someone must review it.
                 Log::critical('Order paid after its reservation expired', ['order' => $order->reference]);
             }
+
+            // Each seller is owed their share of this order, recorded in the same transaction as the payment
+            $grossByVendor = $order->items
+                ->whereNotNull('vendor_id')
+                ->groupBy('vendor_id')
+                ->map(fn ($items) => (int) $items->sum(fn ($item) => $item->price_cents * $item->quantity))
+                ->all();
+
+            app(CreateVendorPayouts::class)->handle(
+                $order->id,
+                $order->reference,
+                $order->stripe_payment_intent_id,
+                $grossByVendor,
+            );
 
             return $order;
         });
