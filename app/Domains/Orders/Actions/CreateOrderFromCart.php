@@ -44,10 +44,11 @@ class CreateOrderFromCart
                     ]);
                 }
 
-                // Snapshot the title, label and cents, so later changes never alter this order
+                // Snapshot the title, label, cents and seller, so later changes never alter this order
                 $order->items()->create([
                     'product_id' => $variant['product_id'],
                     'product_variant_id' => $variant['id'],
+                    'vendor_id' => $variant['vendor_id'],
                     'title' => $variant['title'],
                     'variant_label' => $variant['label'],
                     'price_cents' => $variant['price_cents'],
