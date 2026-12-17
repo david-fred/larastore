@@ -7,16 +7,22 @@ type VendorStatus = {
     status: string;
 };
 
-// Includes "vendor", the duplicate-application message the server can send that isn't a form field
-type ApplyErrors = Partial<Record<"store_name" | "description" | "vendor", string>>;
+type PayoutStatus = {
+    started: boolean;
+    enabled: boolean;
+};
 
-export default function Apply({ vendor }: { vendor: VendorStatus | null }) {
+export default function Apply({
+    vendor,
+    payouts,
+}: {
+    vendor: VendorStatus | null;
+    payouts: PayoutStatus | null;
+}) {
     const form = useForm({
         store_name: "",
         description: "",
     });
-
-    const errors = form.errors as ApplyErrors;
 
     const submit = (e: FormEvent) => {
         e.preventDefault();
@@ -27,8 +33,8 @@ export default function Apply({ vendor }: { vendor: VendorStatus | null }) {
         <MainLayout>
             <Head title="Sell on Larastore" />
 
-            <div className="mx-auto max-w-2xl">
-                <h1 className="mb-6 text-3xl font-bold">Sell on Larastore</h1>
+            <div className="mx-auto max-w-2xl space-y-6">
+                <h1 className="text-3xl font-bold">Sell on Larastore</h1>
 
                 {vendor?.status === "pending" && (
                     <div className="alert alert-info">
@@ -38,13 +44,38 @@ export default function Apply({ vendor }: { vendor: VendorStatus | null }) {
 
                 {vendor?.status === "approved" && (
                     <div className="alert alert-success">
-                        <span>You're approved to sell as {vendor.store_name}. Seller tools are coming next.</span>
+                        <span>You're approved to sell as {vendor.store_name}.</span>
                     </div>
                 )}
 
                 {vendor?.status === "suspended" && (
                     <div className="alert alert-error">
                         <span>Your seller account is suspended. Contact support for help.</span>
+                    </div>
+                )}
+
+                {payouts && (
+                    <div className="card bg-base-100 shadow-sm">
+                        <div className="card-body space-y-3">
+                            <h2 className="card-title">Get paid</h2>
+
+                            {payouts.enabled ? (
+                                <div className="alert alert-success">
+                                    <span>Payouts are enabled. Your share of each shipped order goes to your bank.</span>
+                                </div>
+                            ) : (
+                                <>
+                                    <p className="text-base-content/70">
+                                        {payouts.started
+                                            ? "Your payout setup isn't finished yet."
+                                            : "Connect a bank account with Stripe to receive your share of each order."}
+                                    </p>
+                                    <a href={route("vendor.payouts.start")} className="btn btn-primary w-fit">
+                                        {payouts.started ? "Finish payout setup" : "Set up payouts"}
+                                    </a>
+                                </>
+                            )}
+                        </div>
                     </div>
                 )}
 
@@ -67,7 +98,9 @@ export default function Apply({ vendor }: { vendor: VendorStatus | null }) {
                                     onChange={(e) => form.setData("store_name", e.target.value)}
                                     required
                                 />
-                                {errors.store_name && <p className="text-sm text-error">{errors.store_name}</p>}
+                                {form.errors.store_name && (
+                                    <p className="text-sm text-error">{form.errors.store_name}</p>
+                                )}
                             </div>
 
                             <div className="space-y-2">
@@ -81,10 +114,12 @@ export default function Apply({ vendor }: { vendor: VendorStatus | null }) {
                                     value={form.data.description}
                                     onChange={(e) => form.setData("description", e.target.value)}
                                 />
-                                {errors.description && <p className="text-sm text-error">{errors.description}</p>}
+                                {form.errors.description && (
+                                    <p className="text-sm text-error">{form.errors.description}</p>
+                                )}
                             </div>
 
-                            {errors.vendor && <p className="text-sm text-error">{errors.vendor}</p>}
+                            {form.errors.vendor && <p className="text-sm text-error">{form.errors.vendor}</p>}
 
                             <button type="submit" className="btn btn-primary" disabled={form.processing}>
                                 Submit application
