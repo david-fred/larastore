@@ -2,24 +2,20 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\Facades\Vite;
+use App\Domains\Payments\Contracts\ConnectGateway;
+use App\Domains\Payments\Gateways\StripeConnectGateway;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
-        //
+        // Tests replace this with a fake, so no test ever calls Stripe
+        $this->app->bind(ConnectGateway::class, StripeConnectGateway::class);
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        Vite::prefetch(concurrency: 3);
+        //
     }
 }
