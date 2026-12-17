@@ -3,6 +3,7 @@
 namespace App\Domains\Orders\Actions;
 
 use App\Domains\Orders\Models\Order;
+use App\Domains\Payments\Actions\ReverseVendorPayouts;
 use Illuminate\Support\Facades\DB;
 
 // Brings refunds made in the Stripe dashboard into our records.
@@ -69,5 +70,9 @@ class RecordStripeRefunds
                 ]);
             }
         });
+
+        $order = Order::find($orderId);
+
+        app(ReverseVendorPayouts::class)->handle($order->id, $order->total_cents, $order->refundedCents());
     }
 }
