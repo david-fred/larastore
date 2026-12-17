@@ -49,6 +49,12 @@ parameters:
 			path: app/Domains/Catalog/Actions/LoadVariantSnapshots.php
 
 		-
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$vendor_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: app/Domains/Catalog/Actions/LoadVariantSnapshots.php
+
+		-
 			message: '#^Parameter \#1 \$callback of method Illuminate\\Database\\Eloquent\\Collection\<int,App\\Domains\\Catalog\\Models\\ProductVariant\>\:\:mapWithKeys\(\) contains unresolvable type\.$#'
 			identifier: argument.unresolvableType
 			count: 1
@@ -127,18 +133,6 @@ parameters:
 			path: app/Domains/Catalog/Models/ProductVariant.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Domains/Catalog/Policies/ProductPolicy.php
-
-		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Model\:\:isApproved\(\)\.$#'
-			identifier: method.notFound
-			count: 1
-			path: app/Domains/Catalog/Policies/ProductPolicy.php
-
-		-
 			message: '#^Access to an undefined property App\\Domains\\Catalog\\Models\\Product\:\:\$price\.$#'
 			identifier: property.notFound
 			count: 1
@@ -211,9 +205,9 @@ parameters:
 			path: app/Domains/Orders/Actions/FindCustomerOrder.php
 
 		-
-			message: '#^Access to an undefined property App\\Domains\\Orders\\Models\\Order\:\:\$total_cents\.$#'
+			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$price_cents\.$#'
 			identifier: property.notFound
-			count: 2
+			count: 1
 			path: app/Domains/Orders/Actions/HandleStripeCheckoutCompleted.php
 
 		-
@@ -225,7 +219,7 @@ parameters:
 		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$quantity\.$#'
 			identifier: property.notFound
-			count: 1
+			count: 2
 			path: app/Domains/Orders/Actions/HandleStripeCheckoutCompleted.php
 
 		-
@@ -257,12 +251,6 @@ parameters:
 			identifier: return.type
 			count: 1
 			path: app/Domains/Orders/Actions/RefundOrder.php
-
-		-
-			message: '#^Access to an undefined property App\\Domains\\Orders\\Models\\Order\:\:\$total_cents\.$#'
-			identifier: property.notFound
-			count: 2
-			path: app/Domains/Orders/Models/Order.php
 
 		-
 			message: '#^Property ''total'' is not a computed property, remove from \$appends\.$#'
@@ -313,22 +301,10 @@ parameters:
 			path: app/Filament/Resources/Products/Pages/EditProduct.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Filament/Vendor/Resources/Products/Pages/CreateProduct.php
-
-		-
 			message: '#^Parameter \#1 \$product of static method App\\Domains\\Catalog\\Support\\ProductFormData\:\:fill\(\) expects App\\Domains\\Catalog\\Models\\Product, Illuminate\\Database\\Eloquent\\Model\|int\|string\|null given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Filament/Vendor/Resources/Products/Pages/EditProduct.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$id\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Filament/Vendor/Resources/Products/ProductResource.php
 
 		-
 			message: '#^Using nullsafe property access "\?\-\>id" on left side of \?\? is unnecessary\. Use \-\> instead\.$#'
@@ -469,13 +445,7 @@ parameters:
 			path: app/Http/Controllers/ProductController.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$status\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Controllers/VendorApplicationController.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$store_name\.$#'
-			identifier: property.notFound
+			message: '#^Parameter \#1 \$boolean of function abort_unless expects bool, App\\Domains\\Vendors\\Models\\Vendor\|null given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Http/Controllers/VendorApplicationController.php
