@@ -19,14 +19,16 @@ class StripeConnectGateway implements ConnectGateway
 
     public function createExpressAccount(string $email, string $storeName, int $vendorId): string
     {
-        $account = $this->client()->accounts->create([
+        // Stripe prints a deprecation notice for Accounts v1. It is not an error, so it is ignored here.
+        // Accounts v2 is the long-term path, and this call is the only one that needs changing when we move.
+        $account = $this->withoutStripeNotice(fn () => $this->client()->accounts->create([
             'type' => 'express',
             'country' => self::COUNTRY,
             'email' => $email,
             'capabilities' => ['transfers' => ['requested' => true]],
             'business_profile' => ['name' => $storeName],
             'metadata' => ['vendor_id' => (string) $vendorId],
-        ], ['idempotency_key' => "vendor-account-{$vendorId}"]);
+        ], ['idempotency_key' => "vendor-account-{$vendorId}"]));
 
         return $account->id;
     }
@@ -89,5 +91,19 @@ class StripeConnectGateway implements ConnectGateway
             ['amount' => $amountCents],
             ['idempotency_key' => $idempotencyKey],
         );
+    }
+
+    // Runs one Stripe call with its own deprecation notices muted. Every other warning still surfaces.
+    private function withoutStripeNotice(callable $call): mixed
+    {
+        set_error_handler(function (int $severity, string $message) {
+            return str_contains($message, 'Accounts v2');
+        }, E_USER_WARNING | E_USER_DEPRECATED);
+
+        try {
+            return $call();
+        } finally {
+            restore_error_handler();
+        }
     }
 }
